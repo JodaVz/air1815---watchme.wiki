@@ -69,7 +69,7 @@ Aplikaciji je potrebna stabilna internetska konekcija kako bi neometano radila. 
 <font face="Liberation Serif, serif">IEEE Recommended Practice for Software Requirements Specifications, IEEE Std 830-1998.</font>
 
 Dodatni elementi koji mogu pomoću shvaćanju aplikacije mogu se pronaći na Wiki sustavu GitHub projekta aplikacije:
-           WatchMe Wiki: https://github.com/JodaVz/air1815---watchme/wiki, dostupno 13.11.2018.
+           <br>WatchMe Wiki: https://github.com/JodaVz/air1815---watchme/wiki, dostupno 13.11.2018.
 
 ## <a name="__RefHeading___Toc390_463963125"></a>1.5.Pregled
 
