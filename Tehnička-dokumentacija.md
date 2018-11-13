@@ -1,6 +1,6 @@
-#SRS (Software Requirements Specification)
+# <a name="__RefHeading___Toc378_463963125"></a>SRS (Software Requirements Specification)
 
-# <a name="__RefHeading___Toc2951_1652726084"></a>1.Uvod
+# <a name="__RefHeading___Toc380_463963125"></a>1.Uvod
 
 ## <a name="__RefHeading___Toc382_463963125"></a>1.1.Svrha dokumenta
 
@@ -195,4 +195,4 @@ Microsoft Azure server će voditi brigu o nekim pogreškama koje bi se mogle dog
 
 Bitno je da se aplikacija može instalirati na podržane mobilne uređaje i da na svima ima pristup svim potrebnim podacima za rad.
 
-#Navigacijski dijagram
+# <a name="__RefHeading___Toc432_463963125"></a>Navigacijski dijagram
