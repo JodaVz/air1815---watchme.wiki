@@ -9,7 +9,7 @@
 ## Naziv projekta:
 WatchMe
 
-![Logo aplikacije](         air1815---watchme/Graphic/Logo.png       )
+![Logo aplikacije](https://github.com/JodaVz/air1815---watchme/blob/master/Graphic/Logo.png)
 
 
 ## Analiza i razvoj programa
