@@ -2,7 +2,7 @@
 
 ## <a name="__RefHeading___Toc382_463963125"></a>1.1.Svrha dokumenta
 
-Svrha ovog dokumenta je davanje detaljnog opisa zahtjeva WatchMe mobilne aplikacije.
+U ovom dokumentu su specificirani zahtjevi za proizvod WatchMe, u daljnjem tekstu aplikacija, koji je mobilna aplikacija za gledanje online video sadržaja (filmovi/serije).
 
 ## <a name="__RefHeading___Toc384_463963125"></a>1.2.Opseg projekta
 
@@ -68,19 +68,25 @@ Aplikaciji je potrebna stabilna internetska konekcija kako bi neometano radila. 
 
 <font face="Liberation Serif, serif">IEEE Recommended Practice for Software Requirements Specifications, IEEE Std 830-1998.</font>
 
+Dodatni elementi koji mogu pomoću shvaćanju aplikacije mogu se pronaći na Wiki sustavu GitHub projekta aplikacije:
+         *  WatchMe Wiki: https://github.com/JodaVz/air1815---watchme/wiki, dostupno 13.11.2018.
+
 ## <a name="__RefHeading___Toc390_463963125"></a>1.5.Pregled
 
-Drugo poglavlje daje pregled o sustavskim funkcionalnostima i interakcijom našeg sustava sa drugima. Također daje pregled ERA modela baze podataka te  + + + + + + dijagrama.
+Dokument je namijenjen informiranju korisnika aplikacije o definiranim zahtjevima i ciljevima aplikacije. Sadrži opći prikaz zahtjeva definiranih za aplikaciju te prikaz zamišljenih funkcionalnosti. Drugo poglavlje daje pregled o sustavskim funkcionalnostima i interakcijom našeg sustava sa drugima. Također daje pregled ERA modela baze podataka te + + + + + + dijagrama. Također je namijenjen programerima koji će raditi na realizaciji aplikacije, njima je važno poglavlje 3. koje definira zahtjeve za izradu aplikacije.
 
 # <a name="__RefHeading___Toc392_463963125"></a>2.Cjelokupan opis
 
 ## <a name="__RefHeading___Toc394_463963125"></a>2.1.Perspektiva produkta
+
+Aplikacija se razvija kao mobilno rješenje. Aplikacija će biti potpuno novi proizvod.
 
 Baza podataka mobilne aplikacije WatchMe pohranjuje ove informacije
 * Korisničke podatke - uključuje osobne podatke korisnika kao i njihovu e-mail adresu te lozinku.
 * Podatke o video sadržaju - uključuje podatke o filmu/seriji kao što su žanr, trajanje, godina, direktor, popis glumaca i ocijenu.
 * Podatke watch liste -  sadrži filmove/serije koje je korisnik dodao u listu filmova/serija koje bi želio pogledati..
 
+Od hardverskog sučelja na mobilnom uređaju koje će pokretati aplikaciju bitno nam je jedino mrežno sučelje za povezivanje na bazu podataka, a što se tiče softverskog sučelja potrebno nam je okruženje koje je više od verzije Androida 4.1.2 kako bi ispravno radio pokretač videa (odabrana verzija 5.1). Nema posebnih zahtjeva za memorijom. Zbog tehnologije na kojoj je izgrađena aplikacija, hardverski zahtjevi za mobilni uređaj na kojem se pokreče aplikacija će morati omogućiti normalan rad na cjenovno pristupačnim mobilnim uređajima.
 ## <a name="__RefHeading___Toc396_463963125"></a>2.2.Funkcije produkta
 
 Pri pokretanju aplikacije svakom je korisniku omogućen kataloški pregled video sadržajima. Odabirom na određeni sadržaj, otvara mu se prikaz sa detaljima na kojem je također moguće i pokrenuti odabrani sadržaj.
@@ -92,14 +98,17 @@ ERA
 
 Dvije su glavne vrste korisnika: administrator i korisnik. Korisnik može pregledavati i pretraživati video sadržaje, dobiti detaljne informacije o njima te gledati iste putem playera. Korisnik također može ocjenjivati i pisati komentare o video sadržajima. Administrator, uz ovlasti korisnika, može i dodavati/uređivati/brisati korisnike i video sadržaje te njihove detalje i komentare. 
 
-## <a name="__RefHeading___Toc400_463963125"></a>2.4.Ograničenja
+## <a name="__RefHeading___Toc400_463963125"></a>2.4.Operativno okružje
 
-Mobilna aplikacija treba raditi na Android operacijskom sustavu minimalne verzije 5.1 (Lollipop) i koristiti MySQL bazu podataka. Pošto veličine i rezolucije ekrana nisu jednake na svim mobilnim uređajima, sukladno tome treba napraviti responzivan dizajn mobilne aplikacije. 
-Internet veza je također jedno od ograničenja ove mobilne aplikacije.
+Aplikacija se bazira na radu sa Android operacijskim sustavom. Minimalna potrebna verzija Androida na mobilnom uređaju za naše zahtjeve je Android 5.1 (Lollipop). Potrebno je imati neko računalo ili unajmljeni prostor na nekom web servisu koji će sadržavati bazu podataka.
 
-## <a name="__RefHeading___Toc402_463963125"></a>2.5.Pretpostavke <span lang="hr-HR">i</span> <span lang="hr-HR">za</span><span lang="hr-HR">visnosti</span>
+## <a name="__RefHeading___Toc402_463963125"></a>2.5.Ograničenja dizajna i implementacije
 
-Pretpostavka je da će se aplikacija koristiti na mobilnim uređajima s Android operacijskim sustavom minimalne verzije 5.1 (Lollipop) i pristupom internetu. 
+Mobilna aplikacija treba raditi na Android operacijskom sustavu minimalne verzije 5.1 (Lollipop) i koristiti MySQL bazu podataka. Pošto veličine i rezolucije ekrana nisu jednake na svim mobilnim uređajima, sukladno tome treba napraviti responzivan dizajn mobilne aplikacije. Internet veza je također jedno od ograničenja ove mobilne aplikacije.
+
+## <a name="__RefHeading___Toc404_463963125"></a>2.6.Pretpostavke <span lang="hr-HR">i</span> <span lang="hr-HR">za</span><span lang="hr-HR">visnosti</span>
+
+Pretpostavka je da će se aplikacija koristiti na mobilnim uređajima s Android operacijskim sustavom minimalne verzije 5.1 (Lollipop) i pristupom internetu.
 
 # <a name="__RefHeading___Toc403_1023113001"></a>3.Specifikacija zahtjeva
 
@@ -107,13 +116,15 @@ Pretpostavka je da će se aplikacija koristiti na mobilnim uređajima s Android 
 
 ### <a name="__RefHeading___Toc406_463963125"></a>3.1.1.Korisničko sučelje
 
-### <a name="__RefHeading___Toc408_463963125"></a>3.1.2.Sklopovsko sučelje
+Standardi dizajna za korisničko sučelje aplikacije slijede standarde za izradu Android aplikacija uz što je moguće jednostavniji i pregledniji dizajn za lakše snalaženje u aplikaciji. Aplikacija će se moći prilagođavati veličini ekrana na mobilnom uređaju. 
 
-Aplikacija ne zahtjeva nikakvo dodatno sklopovlje.
+### <a name="__RefHeading___Toc408_463963125"></a>3.1.2.Hardversko sučelje
 
-### <a name="__RefHeading___Toc410_463963125"></a>3.1.3.Programsko sučelje
+Aplikacija ne zahtjeva nikakav posebni hardver.
 
-Aplikacija ne zahtjeva dodatan softver.
+### <a name="__RefHeading___Toc410_463963125"></a>3.1.3.Softversko sučelje
+
+Aplikacija će se povezivati na Microsoft Azure  na kojem će se nalaziti baza podataka čija je svrha skladištenje podataka potrebnih za rad aplikacije.
 
 ### <a name="__RefHeading___Toc412_463963125"></a>3.1.4.Komunikacijsko sučelje
 
@@ -121,20 +132,63 @@ Mobilni uređaji u sustavu (s aplikacijom) koriste istu bazu podataka. Na taj na
 
 ## <a name="__RefHeading___Toc414_463963125"></a>3.2.Obilježja sustava
 
-### <a name="__RefHeading___Toc416_463963125"></a>3.2.1.Upravljanje korisnicima
-
-#### <a name="__RefHeading___Toc418_463963125"></a>3.2.1.1.Uvod/svrha obilježja
-
 <span lang="hr-HR">Administrator ima potpunu kontrolu nad svim korisnicima mobilne aplikacije. Može ih dodavati, uređivati i brisati. Također može dodavati, izmjenjivati i brisati uloge korisnika te njihove dozvole unutar aplikacije.</span>
 
-#### <a name="__RefHeading___Toc418_463963125"></a>3.2.1.2.Funkcionalni zahtjevi
+### <a name="__RefHeading___Toc416_463963125"></a>3.2.1.Kataloški pregled sadržaja
 
-##### 3.2.1.2.1.Kataloški pregled sadržaja
+#### 3.2.1.1. Opis i prioritet
+              Omogućuje pregled sadržaja dostupnog u aplikaciji. Visoki prioritet.
+#### 3.2.1.2. Sekvence Podražaja/Odgovor 
+              Korisnik želi pregledati dostupni sadržaj.  / Omogućuje  se pregled sadržaja.
+#### 3.2.1.3. Funkcijski zahtjevi
+              REQ-1: Pregled dostupnog sadržaja
+              REQ-2: Odabir sadržaja i omogućavanje odlaska na detalje sadržaja
 
-##### 3.2.1.2.2.Detalji odabranog sadržaja
+### <a name="__RefHeading___Toc418_463963125"></a>3.2.2.Detalji odabranog sadržaja
 
-##### 3.2.1.2.3. Filtriranje sadržaja
+#### 3.2.2.1. Opis i prioritet
+              Omogućuje prikaz detalja sadržaja kojeg je odabrao korisnik. Srednji prioritet.
+#### 3.2.2.2. Sekvence Podražaja/Odgovor 
+              Korisnik želi vidjeti detalje o odabranom sadržaju. / Prikazuju se detalji odabranog sadržaja.
+#### 3.2.2.3. Funkcijski zahtjevi
+              REQ-1: Prikaz detalja sadržaja
 
-##### 3.2.1.2.4.Watch lista 
+### <a name="__RefHeading___Toc420_463963125"></a>3.2.3.Filtriranje sadržaja
 
-##### 3.2.1.2.5.Implementacija video-playera
+#### 3.2.3.1. Opis i prioritet
+              Omogućuje filtriranje sadržaja prema ključnim riječima te kategorijama Visoki prioritet.
+#### 3.2.3.2. Sekvence Podražaja/Odgovor 
+    	      Korisnik želi filtrirati sadržaj. / Omogućuje se filtriranje sadržaja.          
+#### 3.2.3.3. Funkcijski zahtjevi
+              REQ-1: Filtriranje sadržaja prema ključnim riječima
+              REQ-2: Filtriranje sadržaja prema kategorijama
+
+### <a name="__RefHeading___Toc422_463963125"></a>3.2.4.Watch lista
+
+#### 3.2.4.1. Opis i prioritet
+              Omogućuje korisniku da spremi popis filmova/serija koje želi gledati. Srednji prioritet.
+#### 3.2.4.2. Sekvence Podražaja/Odgovor 
+	      Korisnik želi spremiti film/seriju za gledanje. / Omogućuje spremanje wacth liste.
+#### 3.2.4.3. Funkcijski zahtjevi
+              REQ-1: Spremanje watch liste
+
+### <a name="__RefHeading___Toc424_463963125"></a>3.2.5.Implementacija video-playera
+
+#### 3.2.5.1. Opis i prioritet
+              Omogućuje korisniku gledanje video sadržaja dostupnog u aplikaciji. Visoki prioritet.
+#### 3.2.5.2. Sekvence Podražaja/Odgovor 
+              Zaposlenik želi gledati video sadržaj. / Omogućuje se gledanje video sadržaja.
+#### 3.2.5.3. Funkcijski zahtjevi
+              REQ-1: Gledanje video sadržaja
+
+## <a name="__RefHeading___Toc426_463963125"></a>3.3.Zahtjevi performansa
+
+Očekuje se da aplikacija bude spremna za rad u kratkom vremenu nakon pokretanja na podržanom mobilnom uređaju. Ovisno o brzini internetske veze i lokaciji poslužitelja na kojem će se nalaziti baza podataka aplikacija će varirati u brzini pristupa podacima iz baze. 
+
+## <a name="__RefHeading___Toc428_463963125"></a>3.3.Zahtjevi sigurnosti
+
+Microsoft Azure server će voditi brigu o nekim pogreškama koje bi se mogle dogoditi te spriječiti funkcioniranje baze.
+
+## <a name="__RefHeading___Toc430_463963125"></a>3.3.Atributi softverske kvalitete
+
+Bitno je da se aplikacija može instalirati na podržane mobilne uređaje i da na svima ima pristup svim potrebnim podacima za rad.
