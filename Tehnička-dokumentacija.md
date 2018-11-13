@@ -196,3 +196,5 @@ Microsoft Azure server će voditi brigu o nekim pogreškama koje bi se mogle dog
 Bitno je da se aplikacija može instalirati na podržane mobilne uređaje i da na svima ima pristup svim potrebnim podacima za rad.
 
 # <a name="__RefHeading___Toc432_463963125"></a>Navigacijski dijagram
+
+![Navigacijski dijagram](         air1815---watchme/Tehnicka dokumentacija/Slike/navigacijski.png       )
