@@ -197,4 +197,4 @@ Bitno je da se aplikacija može instalirati na podržane mobilne uređaje i da n
 
 # <a name="__RefHeading___Toc432_463963125"></a>Navigacijski dijagram
 
-![Navigacijski dijagram](         air1815---watchme/Tehnicka dokumentacija/Slike/navigacijski.png       )
+![Navigacijski dijagram](https://github.com/JodaVz/air1815---watchme/blob/master/Tehnicka%20dokumentacija/Slike/navigacijski.png)
