@@ -218,4 +218,4 @@ Web API se razvija na C# platformi (Microsoft Visual Studio 2017) koristeći Mic
 
 [HttpGet]
         [Route("users/{id:int}")]
-        public GetUserById(int id)
+        GetUserById
