@@ -214,8 +214,7 @@ App modul implementira korisničko sučelje i služi za prikaz podataka koje dob
 
 # <a name="__RefHeading___Toc432_463963125"></a>Web API i baza podataka
 
-Web API se razvija na C# platformi (Microsoft Visual Studio 2017) koristeći Microsoft Azure App Service. Korištena je MS SQL baza podataka kreirana u Microsoft SQL Server Management Studio 2017, a kao host za bazu korišten je Microsoft Azure SQL Server. Servisi korišteni u dosadašnjoj fazi razvoja su:
-
-`[HttpGet]    
-    [Route("users/{id:int}")]   
-    GetUserById`  
+Web API se razvija na C# platformi (Microsoft Visual Studio 2017) koristeći Microsoft Azure App Service. Korištena je MS SQL baza podataka kreirana u Microsoft SQL Server Management Studio 2017, a kao host za bazu korišten je Microsoft Azure SQL Server. Servisi korišteni u dosadašnjoj fazi razvoja su:    
+[HttpGet]    
+    [Route("users/{id:int}")]    
+    GetUserById    
