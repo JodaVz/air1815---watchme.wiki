@@ -251,4 +251,4 @@ Dohvaća sve filmove.
 `GetCategories`   
 Dohvaća kategorije filma.
 
-Izvorni kod dostupan je na [linku](https://github.com/JodaVz/WatchMeServices.git)
+Izvorni kod dostupan je na [linku](https://github.com/JodaVz/WatchMeServices.git).
