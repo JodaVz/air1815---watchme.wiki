@@ -207,7 +207,7 @@ Slika 3. Arhitektura sustava
 Aplikacija WatchMe instalira se na Android pametni telefon svakog korisnika. Aplikacija zahtijeva korištenje tehnologije za pristup internetu (Wi-Fi, 2G/3G/4G\LTE). Nakon pokretanja aplikacije ona putem interneta, na zahtjev korisnika, učitava podatke iz baze podataka. To radi preko Web API sučelja na način da šalje zahtjev sustavu za upravljanje bazom podataka (MS SQL Server). Sustav preko istog API-ja vraća odgovor aplikaciji, odnosno podatke koje je klijent zatražio putem aplikacije te ih mobilni uređaj prikazuje.
 
 Aplikaciju čine 2 modula: app modul i player modul (prikazano na slici 4).
-![Arhitektura aplikacije](https://i.imgur.com/0kZlOWX.png)
+![Arhitektura aplikacije](https://i.imgur.com/0kZlOWX.png)   
 Slika 3. Arhitektura aplikacije
 
 App modul implementira korisničko sučelje i služi za prikaz podataka koje dobiva korištenjem web API servisa te prikaz samog video sadržaja korištenjem player modula. Navedeni opis odnosi se na aplikaciju koja se instalira na svaki Android pametni telefon, pojedinačno za svakog korisnika.
@@ -220,14 +220,17 @@ Web API se razvija na C# platformi (Microsoft Visual Studio 2017) koristeći Mic
 [Route("users/{id:int}")]    
 GetUserById    
 Metoda koja dohvaća korisnika iz baze prema prosljeđenom IDu, serializira sve njegove vrijednosti u JSON format i vraća ga kao odgovor.    
+
 [HttpGet]    
 [Route("users")]   
 GetAllUsers    
 Metoda koja dohvaća sve korisnike.    
+
 [HttpPost]    
 [Route("users/provjeri")]   
 SaveName    
 Metoda kojom se prihvaćaju podaci iz mobilne aplikacije koji se koriste u sljedećoj metodi.  
+
 [HttpGet]   
 [Route("users/provjeri")]    
 ProvjeriKorisnika    
