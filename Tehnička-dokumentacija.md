@@ -92,9 +92,8 @@ Od hardverskog sučelja na mobilnom uređaju koje će pokretati aplikaciju bitno
 ## <a name="__RefHeading___Toc396_463963125"></a>2.2.Funkcije produkta
 
 Pri pokretanju aplikacije svakom je korisniku omogućen kataloški pregled video sadržajima. Odabirom na određeni sadržaj, otvara mu se prikaz sa detaljima na kojem je također moguće i pokrenuti odabrani sadržaj.
-+++++++
-ERA
-+++++++
+![ERA model](https://i.imgur.com/6LeDpwY.png)
+Slika 1. ERA model
 
 ## <a name="__RefHeading___Toc398_463963125"></a>2.3.Karakteristike korisnika
 
@@ -198,4 +197,4 @@ Bitno je da se aplikacija može instalirati na podržane mobilne uređaje i da n
 # <a name="__RefHeading___Toc432_463963125"></a>Navigacijski dijagram
 
 ![Navigacijski dijagram](https://i.imgur.com/uII7Oft.png)
-Slika 1. Navigacijski dijagram početnih funkcionalnosti
+Slika 2. Navigacijski dijagram početnih funkcionalnosti
