@@ -197,18 +197,32 @@ Bitno je da se aplikacija može instalirati na podržane mobilne uređaje i da n
 # <a name="__RefHeading___Toc432_463963125"></a>Navigacijski dijagram
 
 ![Navigacijski dijagram](https://i.imgur.com/uII7Oft.png)
-Slika 2. Navigacijski dijagram početnih funkcionalnosti
+Slika Z. Navigacijski dijagram početnih funkcionalnosti
+
+# <a name="__RefHeading___Toc432_463963125"></a>Korištene tehnologije i alati
+
+U sklopu ovog projekta korištene su sljedeće tehnologije i alati:
+* Android Studio
+* Microsoft Visual Studio 2017
+* Microsoft SQL Server Management Studio 2017
+* Microsoft Azure App Service
+* Microsoft Azure SQL Server
+* SourceTree
+* GitHub Desktop
+* VisualParadigm
+* Trello
+Većina alata koji su korišteni su besplatni za preuzimanje i korištenje - Microsoft Azure račun je besplatan na određeno vrijeme, kasnije zahtijeva _Pay-as-you-go_ aktivaciju računa.
 
 # <a name="__RefHeading___Toc432_463963125"></a>Arhitektura sustava i aplikacije
 Na slici u nastavku prikazana je arhitektura sustava:
 ![Arhitektura sustava](https://i.imgur.com/TjIjEZT.png)
-Slika 3. Arhitektura sustava
+Slika 1. Arhitektura sustava
 
 Aplikacija WatchMe instalira se na Android pametni telefon svakog korisnika. Aplikacija zahtijeva korištenje tehnologije za pristup internetu (Wi-Fi, 2G/3G/4G\LTE). Nakon pokretanja aplikacije ona putem interneta, na zahtjev korisnika, učitava podatke iz baze podataka. To radi preko Web API sučelja na način da šalje zahtjev sustavu za upravljanje bazom podataka (MS SQL Server). Sustav preko istog API-ja vraća odgovor aplikaciji, odnosno podatke koje je klijent zatražio putem aplikacije te ih mobilni uređaj prikazuje.
 
-Aplikaciju čine 2 modula: app modul i player modul (prikazano na slici 4).
+Aplikaciju čine 2 modula: app modul i player modul (prikazano na slici 2).
 ![Arhitektura aplikacije](https://i.imgur.com/0kZlOWX.png)   
-Slika 3. Arhitektura aplikacije
+Slika 2. Arhitektura aplikacije
 
 App modul implementira korisničko sučelje i služi za prikaz podataka koje dobiva korištenjem web API servisa te prikaz samog video sadržaja korištenjem player modula. Navedeni opis odnosi se na aplikaciju koja se instalira na svaki Android pametni telefon, pojedinačno za svakog korisnika.
 
