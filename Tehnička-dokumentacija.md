@@ -203,4 +203,5 @@ Slika 2. Navigacijski dijagram početnih funkcionalnosti
 Na slici u nastavku prikazana je arhitektura sustava:
 ![Arhitektura sustava](https://i.imgur.com/TjIjEZT.png)
 Slika 3. Arhitektura sustava
+
 Aplikacija WatchMe instalira se na Android pametni telefon svakog korisnika. Aplikacija zahtijeva korištenje tehnologije za pristup internetu (Wi-Fi, 2G/3G/4G\LTE). Nakon pokretanja aplikacije ona putem interneta, na zahtjev korisnika, učitava podatke iz baze podataka. To radi preko Web API sučelja na način da šalje zahtjev sustavu za upravljanje bazom podataka (MS SQL Server). Sustav preko istog API-ja vraća odgovor aplikaciji, odnosno podatke koje je klijent zatražio putem aplikacije te ih mobilni uređaj prikazuje.
