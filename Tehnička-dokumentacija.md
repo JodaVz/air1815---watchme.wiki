@@ -221,19 +221,19 @@ Web API se razvija na C# platformi (Microsoft Visual Studio 2017) koristeći Mic
 `GetUserById    `
 Metoda koja dohvaća korisnika iz baze prema prosljeđenom IDu, serializira sve njegove vrijednosti u JSON format i vraća ga kao odgovor.    
 
-`[HttpGet]    `
-`[Route("users")]   `
-`GetAllUsers   ` 
+`[HttpGet]`    
+`[Route("users")]`   
+`GetAllUsers`    
 Metoda koja dohvaća sve korisnike.    
 
-`[HttpPost]    `
-`[Route("users/provjeri")]   `
-`SaveName    `
+`[HttpPost]`    
+`[Route("users/provjeri")]`   
+`SaveName`    
 Metoda kojom se prihvaćaju podaci iz mobilne aplikacije koji se koriste u sljedećoj metodi.  
 
-`[HttpGet]   `
-`[Route("users/provjeri")]    `
-`ProvjeriKorisnika    `
+`[HttpGet]`    
+`[Route("users/provjeri")]`   
+`ProvjeriKorisnika`   
 Metoda za provjeru korisnika u bazi. 
 
 
