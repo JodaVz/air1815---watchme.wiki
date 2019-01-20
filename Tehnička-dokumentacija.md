@@ -205,3 +205,17 @@ Na slici u nastavku prikazana je arhitektura sustava:
 Slika 3. Arhitektura sustava
 
 Aplikacija WatchMe instalira se na Android pametni telefon svakog korisnika. Aplikacija zahtijeva korištenje tehnologije za pristup internetu (Wi-Fi, 2G/3G/4G\LTE). Nakon pokretanja aplikacije ona putem interneta, na zahtjev korisnika, učitava podatke iz baze podataka. To radi preko Web API sučelja na način da šalje zahtjev sustavu za upravljanje bazom podataka (MS SQL Server). Sustav preko istog API-ja vraća odgovor aplikaciji, odnosno podatke koje je klijent zatražio putem aplikacije te ih mobilni uređaj prikazuje.
+
+Aplikaciju čine 2 modula: app modul i player modul (prikazano na slici 4).
+![Arhitektura aplikacije](https://i.imgur.com/0kZlOWX.png)
+Slika 3. Arhitektura aplikacije
+
+App modul implementira korisničko sučelje i služi za prikaz podataka koje dobiva korištenjem web API servisa te prikaz samog video sadržaja korištenjem player modula. Navedeni opis odnosi se na aplikaciju koja se instalira na svaki Android pametni telefon, pojedinačno za svakog korisnika.
+
+# <a name="__RefHeading___Toc432_463963125"></a>Web API i baza podataka
+
+Web API se razvija na C# platformi (Microsoft Visual Studio 2017) koristeći Microsoft Azure App Service. Korištena je MS SQL baza podataka kreirana u Microsoft SQL Server Management Studio 2017, a kao host za bazu korišten je Microsoft Azure SQL Server. Servisi korišteni u dosadašnjoj fazi razvoja su:
+
+[HttpGet]
+        [Route("users/{id:int}")]
+        public GetUserById(int id)
