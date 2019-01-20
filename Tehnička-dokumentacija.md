@@ -210,7 +210,7 @@ U sklopu ovog projekta korištene su sljedeće tehnologije i alati:
 * SourceTree
 * GitHub Desktop
 * VisualParadigm
-* Trello
+* Trello   
 Većina alata koji su korišteni su besplatni za preuzimanje i korištenje - Microsoft Azure račun je besplatan na određeno vrijeme, kasnije zahtijeva _Pay-as-you-go_ aktivaciju računa.
 
 # <a name="__RefHeading___Toc432_463963125"></a>Arhitektura sustava i aplikacije
