@@ -236,4 +236,18 @@ Metoda kojom se prihvaćaju podaci iz mobilne aplikacije koji se koriste u sljed
 `ProvjeriKorisnika`   
 Metoda za provjeru korisnika u bazi. 
 
+`[HttpGet]`   
+`[Route("sadrzaj/{id:int}")]`   
+`GetMovieById`   
+Dohvaća film prema ID.
+
+`[HttpGet]`   
+`[Route("sadrzaj")]`   
+`GetAllMovies`   
+Dohvaća sve filmove.
+
+`[HttpGet]`   
+`[Route("sadrzaj/dohvati_kategorije")]`   
+`GetCategories`   
+Dohvaća kategorije filma.
 
