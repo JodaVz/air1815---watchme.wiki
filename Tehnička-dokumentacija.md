@@ -3,6 +3,7 @@
 [KoriÅ¡tene tehnologije i alati](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija/_edit#kori%C5%A1tene-tehnologije-i-alati)   
 [Arhitektura sustava i aplikacije](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija/_edit#arhitektura-sustava-i-aplikacije)    
 [Web API i baza podataka](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija/_edit#web-api-i-baza-podataka)    
+[Skice ekrana aplikacije](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija/_edit#skice-ekrana-aplikacije)
 
 # <a name="__RefHeading___Toc378_463963125"></a>SRS (Software Requirements Specification)
 
@@ -280,4 +281,4 @@ U nastavku je prikazan trenutni dijagram klasa, generiran u Android Studiu pomoÄ
 ![Dijagram klasa](https://i.imgur.com/j3ywplo.png)    
 Slika 3. Dijagram klasa
 
-nesto
+# <a name="__RefHeading___Toc432_463963125"></a>Skice ekrana aplikacije
