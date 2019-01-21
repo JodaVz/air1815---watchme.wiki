@@ -28,4 +28,4 @@ Dodatne funkcionalnosti koje se planiraju implementirati:
 *Ocjenjivanje sadržaja
 *Dvojezičnost aplikacije (eng., hrv.)
 
-#Product Backlog
+# Product Backlog
