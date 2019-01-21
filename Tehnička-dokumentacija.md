@@ -1,10 +1,11 @@
 ### Tablica sadržaja
-[SRS](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija/_edit#srs-software-requirements-specification)    
-[Korištene tehnologije i alati](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija/_edit#kori%C5%A1tene-tehnologije-i-alati)   
-[Arhitektura sustava i aplikacije](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija/_edit#arhitektura-sustava-i-aplikacije)    
-[Web API i baza podataka](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija/_edit#web-api-i-baza-podataka)    
-[Skice ekrana aplikacije](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija/_edit#skice-ekrana-aplikacije)    
-[Implementirane funkcionalnosti](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija/_edit#implementirane-funkcionalnosti)
+[SRS](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#srs-software-requirements-specification)    
+[Korištene tehnologije i alati](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#kori%C5%A1tene-tehnologije-i-alati)   
+[Arhitektura sustava i aplikacije](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#arhitektura-sustava-i-aplikacije)    
+[Web API i baza podataka](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#web-api-i-baza-podataka)    
+[Dijagram klasa](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#dijagram-klasa)    
+[Skice ekrana aplikacije](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#skice-ekrana-aplikacije)    
+[Implementirane funkcionalnosti](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#implementirane-funkcionalnosti)
 
 # <a name="__RefHeading___Toc378_463963125"></a>SRS (Software Requirements Specification)
 
@@ -253,9 +254,9 @@ App modul implementira korisničko sučelje i služi za prikaz podataka koje dob
 
 Web API se razvija na C# platformi (Microsoft Visual Studio 2017) koristeći Microsoft Azure App Service. Korištena je MS SQL baza podataka kreirana u Microsoft SQL Server Management Studio 2017, a kao host za bazu korišten je Microsoft Azure SQL Server. Servisi korišteni u dosadašnjoj fazi razvoja su:    
 
-`[HttpGet]    `
-`[Route("users/{id:int}")]    `
-`GetUserById    `
+`[HttpGet]`    
+`[Route("users/{id:int}")]`    
+`GetUserById`    
 Metoda koja dohvaća korisnika iz baze prema prosljeđenom IDu, serializira sve njegove vrijednosti u JSON format i vraća ga kao odgovor.    
 
 `[HttpGet]`    
