@@ -15,24 +15,21 @@
 WatchMe je android mobilna aplikacija namijenjena za gledanje video sadržaja bilo kada i bilo gdje. Aplikacija je besplatna za preuzimanje sa Google Store ili sličnih servisa. Aplikaciji je potrebna stabilna internetska konekcija kako bi neometano radila. Svi sistemski podaci su spremljeni u bazi podataka koja se nalazi na serveru.
 ## Funkcionalnosti aplikacije
 Glavne funkcionalnosti aplikacije su:
-*Prikaz kataloga sadržaja
-*Prikaz detalja sadržaja
-*Pokretanje sadržaja na ekranu detalja
+* Prikaz kataloga sadržaja
+* Prikaz detalja sadržaja
+* Pokretanje sadržaja na ekranu detalja
 
 Dodatne funkcionalnosti koje se planiraju implementirati:
-*Registracija i prijava korisnika
-*Highlight sadržaji prikazani iznad kataloga (isti za sve korisnike)
-*Personalizirani prikaz sadržaja
-*Watchlista korisnika
-*Filtriranje sadržaja - tražilica
-*Ocjenjivanje sadržaja
-*Dvojezičnost aplikacije (eng., hrv.)
+* Registracija i prijava korisnika
+* Highlight sadržaji prikazani iznad kataloga (isti za sve korisnike)
+* Personalizirani prikaz sadržaja
+* Watchlista korisnika
+* Filtriranje sadržaja - tražilica
+* Ocjenjivanje sadržaja
+* Dvojezičnost aplikacije (eng., hrv.)
 
 # Product Backlog
-| Funkcionalnost| Prioritet     | Procjena    | Početna   |      |      |      |
-|               |               | vrijednosti | procjena  | B.D. | G.F. | V.M  |
-|               |               |             | napora    |      |      |      |
-| ------------- |:-------------:| -----------:|----------:|-----:|-----:|-----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
+![Backlog](https://i.imgur.com/xb77CD5.png)    
+Tablica: Product Backlog    
+U tablici su navedene sve funkcionalnosti. Za glavne funkcionalnosti aplikacije dodijeljeni su volonteri prema dogovorenoj raspodijeli posla unutar tima, dok se volonteri za ostale funkcionalnosti dodjeljuju prema dogovoru, ovisno o vremenu za implementaciju istih. Podjela poslova unutar tima: Belcar i Gatarić - Frontend, Vertuš - Backend, Borovec - SCRUM, dokumentacija.     
+## Opis funkcionalnosti
