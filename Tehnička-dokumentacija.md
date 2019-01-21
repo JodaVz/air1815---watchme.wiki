@@ -303,3 +303,6 @@ Slika 4. _Wireframeovi_ aplikacije WatchMe
 Tokom izrade aplikacije kao funkcionalnost dodana je prijava korisnika koja nije prikazana u ovom dijagramu, a dolazi prije otvaranja glavnog zaslona aplikacije - nakon što se korisnik prijavi, otvara se ekran s prikazom kataloga. Na prikazu kataloga se na vrhu prikazuju izdvojeni sadržaji, a ispod toga se prikazuju sadržaji grupirani prema nekoj osobini - popularno, preporučeno, prema žanru. Klikom na određeni sadržaj otvara se ekran za pregled detalja sadržaja, bilo film ili serija. Kod filmova  su dostupni i komentari i popis sličnih filmova. Klikom na sadržaj otvara se ekran za prikaz sadržaja koji ovdje nije prikazan jer sadrži samo video player, odnosno prikaz sadržaja. Također, sa svih ekrana moguće je otvoriti hamburger meni koji omogućuje navigaciju kroz aplikaciju te je moguće otići na ekran s filmovima, serijama, Watch listu, postavke i odjavu.
 
 # <a name="__RefHeading___Toc432_463963125"></a>Implementirane funkcionalnosti
+Implementirane funkcionalnosti bit će prikazane uz pomoć ekrana aplikacije te uz opise zahtjeva funkcionalnosti.
+
+## Prijava korisnika
