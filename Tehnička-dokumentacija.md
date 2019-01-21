@@ -3,7 +3,8 @@
 [Korištene tehnologije i alati](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija/_edit#kori%C5%A1tene-tehnologije-i-alati)   
 [Arhitektura sustava i aplikacije](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija/_edit#arhitektura-sustava-i-aplikacije)    
 [Web API i baza podataka](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija/_edit#web-api-i-baza-podataka)    
-[Skice ekrana aplikacije](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija/_edit#skice-ekrana-aplikacije)
+[Skice ekrana aplikacije](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija/_edit#skice-ekrana-aplikacije)    
+[Implementirane funkcionalnosti](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija/_edit#implementirane-funkcionalnosti)
 
 # <a name="__RefHeading___Toc378_463963125"></a>SRS (Software Requirements Specification)
 
@@ -98,9 +99,28 @@ Baza podataka mobilne aplikacije WatchMe pohranjuje ove informacije
 Od hardverskog sučelja na mobilnom uređaju koje će pokretati aplikaciju bitno nam je jedino mrežno sučelje za povezivanje na bazu podataka, a što se tiče softverskog sučelja potrebno nam je okruženje koje je više od verzije Androida 4.1.2 kako bi ispravno radio pokretač videa (odabrana verzija 5.1). Nema posebnih zahtjeva za memorijom. Zbog tehnologije na kojoj je izgrađena aplikacija, hardverski zahtjevi za mobilni uređaj na kojem se pokreče aplikacija će morati omogućiti normalan rad na cjenovno pristupačnim mobilnim uređajima.
 ## <a name="__RefHeading___Toc396_463963125"></a>2.2.Funkcije produkta
 
-Pri pokretanju aplikacije svakom je korisniku omogućen kataloški pregled video sadržajima. Odabirom na određeni sadržaj, otvara mu se prikaz sa detaljima na kojem je također moguće i pokrenuti odabrani sadržaj.
+Pri pokretanju aplikacije svakom je korisniku omogućen kataloški pregled video sadržajima. Odabirom na određeni sadržaj, otvara mu se prikaz sa detaljima na kojem je također moguće i pokrenuti odabrani sadržaj. Za bolje razumijevanje u nastavku je dan navigacijski dijagram početnih funkcionalnosti.    
+
+![Navigacijski dijagram](https://i.imgur.com/XQI1brA.png)    
+Slika 1. Navigacijski dijagram početnih funkcionalnosti
+
+Glavne funkcionalnosti aplikacije su:
+* Prikaz kataloga sadržaja
+* Prikaz detalja sadržaja
+* Pokretanje sadržaja na ekranu detalja    
+
+Dodatne funkcionalnosti koje se planiraju implementirati:
+* Registracija i prijava korisnika
+* Highlight sadržaji prikazani iznad kataloga (isti za sve korisnike)
+* Personalizirani prikaz sadržaja
+* Watchlista korisnika
+* Filtriranje sadržaja - tražilica
+* Ocjenjivanje sadržaja
+* Dvojezičnost aplikacije (eng., hrv.)    
+
+Podaci s kojima aplikacija radi spremaju se u MS SQL bazu na Azure _host_-u prema sljedećem ERA modelu.    
 ![ERA model](https://i.imgur.com/6LeDpwY.png)    
-Slika 1. ERA model
+Slika 2. ERA model
 
 ## <a name="__RefHeading___Toc398_463963125"></a>2.3.Karakteristike korisnika
 
@@ -112,7 +132,7 @@ Aplikacija se bazira na radu sa Android operacijskim sustavom. Minimalna potrebn
 
 ## <a name="__RefHeading___Toc402_463963125"></a>2.5.Ograničenja dizajna i implementacije
 
-Mobilna aplikacija treba raditi na Android operacijskom sustavu minimalne verzije 5.1 (Lollipop) i koristiti MySQL bazu podataka. Pošto veličine i rezolucije ekrana nisu jednake na svim mobilnim uređajima, sukladno tome treba napraviti responzivan dizajn mobilne aplikacije. Internet veza je također jedno od ograničenja ove mobilne aplikacije.
+Mobilna aplikacija treba raditi na Android operacijskom sustavu minimalne verzije 5.1 (Lollipop) i koristiti MS SQL bazu podataka. Pošto veličine i rezolucije ekrana nisu jednake na svim mobilnim uređajima, sukladno tome treba napraviti responzivan dizajn mobilne aplikacije. Internet veza je također jedno od ograničenja ove mobilne aplikacije.
 
 ## <a name="__RefHeading___Toc404_463963125"></a>2.6.Pretpostavke <span lang="hr-HR">i</span> <span lang="hr-HR">za</span><span lang="hr-HR">visnosti</span>
 
@@ -201,11 +221,6 @@ Microsoft Azure server će voditi brigu o nekim pogreškama koje bi se mogle dog
 
 Bitno je da se aplikacija može instalirati na podržane mobilne uređaje i da na svima ima pristup svim potrebnim podacima za rad.
 
-# <a name="__RefHeading___Toc432_463963125"></a>Navigacijski dijagram
-
-![Navigacijski dijagram](https://i.imgur.com/uII7Oft.png)
-Slika Z. Navigacijski dijagram početnih funkcionalnosti
-
 # <a name="__RefHeading___Toc432_463963125"></a>Korištene tehnologije i alati
 
 U sklopu ovog projekta korištene su sljedeće tehnologije i alati:
@@ -228,7 +243,7 @@ Slika 1. Arhitektura sustava
 
 Aplikacija WatchMe instalira se na Android pametni telefon svakog korisnika. Aplikacija zahtijeva korištenje tehnologije za pristup internetu (Wi-Fi, 2G/3G/4G\LTE). Nakon pokretanja aplikacije ona putem interneta, na zahtjev korisnika, učitava podatke iz baze podataka. To radi preko Web API sučelja na način da šalje zahtjev sustavu za upravljanje bazom podataka (MS SQL Server). Sustav preko istog API-ja vraća odgovor aplikaciji, odnosno podatke koje je klijent zatražio putem aplikacije te ih mobilni uređaj prikazuje.
 
-Aplikaciju čine 2 modula: app modul i player modul (prikazano na slici 2).
+Aplikaciju čine 2 modula: app modul i player modul (prikazano na slici 2).     
 ![Arhitektura aplikacije](https://i.imgur.com/0kZlOWX.png)   
 Slika 2. Arhitektura aplikacije
 
@@ -282,3 +297,9 @@ U nastavku je prikazan trenutni dijagram klasa, generiran u Android Studiu pomo�
 Slika 3. Dijagram klasa
 
 # <a name="__RefHeading___Toc432_463963125"></a>Skice ekrana aplikacije
+Na slici 4 prikazane su digitalizirane skice ekrana aplikacije (početne skice dostupne na [Trello ploči](https://trello.com/c/nYOV9qik/1-mockup)). Skice su povezane prema navigacijskom dijagramu te su izrađene skice koje sadrže obvezne funkcionalnosti aplikacije. Ostale skice bit će izrađene nakon odabira dodatnih funkcionalnosti koje će se implementirati.    
+![Skice ekrana](https://i.imgur.com/mli0PK7.png)    
+Slika 4. _Wireframeovi_ aplikacije WatchMe    
+Tokom izrade aplikacije kao funkcionalnost dodana je prijava korisnika koja nije prikazana u ovom dijagramu, a dolazi prije otvaranja glavnog zaslona aplikacije - nakon što se korisnik prijavi, otvara se ekran s prikazom kataloga. Na prikazu kataloga se na vrhu prikazuju izdvojeni sadržaji, a ispod toga se prikazuju sadržaji grupirani prema nekoj osobini - popularno, preporučeno, prema žanru. Klikom na određeni sadržaj otvara se ekran za pregled detalja sadržaja, bilo film ili serija. Kod filmova  su dostupni i komentari i popis sličnih filmova. Klikom na sadržaj otvara se ekran za prikaz sadržaja koji ovdje nije prikazan jer sadrži samo video player, odnosno prikaz sadržaja. Također, sa svih ekrana moguće je otvoriti hamburger meni koji omogućuje navigaciju kroz aplikaciju te je moguće otići na ekran s filmovima, serijama, Watch listu, postavke i odjavu.
+
+# <a name="__RefHeading___Toc432_463963125"></a>Implementirane funkcionalnosti
