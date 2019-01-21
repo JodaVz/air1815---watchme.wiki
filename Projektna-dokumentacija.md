@@ -29,3 +29,10 @@ Dodatne funkcionalnosti koje se planiraju implementirati:
 *Dvojezičnost aplikacije (eng., hrv.)
 
 # Product Backlog
+| Funkcionalnost| Prioritet     | Procjena    | Početna   |      |      |      |
+|               |               | vrijednosti | procjena  | B.D. | G.F. | V.M  |
+|               |               |             | napora    |      |      |      |
+| ------------- |:-------------:| -----------:|----------:|-----:|-----:|-----:|
+| col 3 is      | right-aligned | $1600 |
+| col 2 is      | centered      |   $12 |
+| zebra stripes | are neat      |    $1 |
