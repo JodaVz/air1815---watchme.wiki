@@ -9,7 +9,7 @@
 ## Naziv projekta:
 WatchMe
 
-![Logo aplikacije](https://i.imgur.com/Kd1rLhQ.png)
+![Logo aplikacije](https://i.imgur.com/1qDQCFG.png)
 
 
 ## Analiza i razvoj programa
