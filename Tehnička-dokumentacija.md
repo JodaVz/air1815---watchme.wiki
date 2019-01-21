@@ -276,6 +276,8 @@ Izvorni kod dostupan je na [linku](https://github.com/JodaVz/WatchMeServices.git
 
 # <a name="__RefHeading___Toc432_463963125"></a>Dijagram klasa
 
-U nastavku je prikazan trenutni dijagram klasa, generiran u Android Studiu pomoću SimpleUML _plugin_-a. Kako se na projektu još uvijek radi, nisu prikazane sve klase i sve međuovisnosti.    
-![Slika 3. Dijagram klasa](https://i.imgur.com/j3ywplo.png)    
+U nastavku je prikazan trenutni dijagram klasa, generiran u Android Studiu pomoću SimpleUML _plugin_-a. Kako se na projektu još uvijek radi, nisu prikazane sve klase i sve međuovisnosti.      
+![Dijagram klasa](https://i.imgur.com/j3ywplo.png)    
+Slika 3. Dijagram klasa
 
+nesto
