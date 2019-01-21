@@ -1,5 +1,6 @@
-# Tim: AIR1815
-## Članovi tima:
+# Projektna dokumentacija
+## Tim: AIR1815
+### Članovi tima:
 * Belcar David
 * Borovec Larisa
 * Gatarić Filip
