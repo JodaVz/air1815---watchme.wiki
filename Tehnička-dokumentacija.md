@@ -306,3 +306,28 @@ Tokom izrade aplikacije kao funkcionalnost dodana je prijava korisnika koja nije
 Implementirane funkcionalnosti bit će prikazane uz pomoć ekrana aplikacije te uz opise zahtjeva funkcionalnosti.
 
 ## Prijava korisnika
+Omogućuje korisniku ulazak u aplikaciju putem korisničkog imena i lozinke. Registracija trenutno nije omogućena, stoga se za pristup aplikaciji (za testne svrhe) koriste podaci već upisani u bazu podataka. Ukoliko podaci nisu ispravni, pojavi se pop-up poruka da su upisani krivi login podaci.    
+![Login](https://i.imgur.com/ioUnyu8.png)    
+Slika 5. Prijava korisnika
+
+## Prikaz kataloga sadržaja
+Omogućuje prikaz sadržaja na glavnom ekranu. Sadržaji se mogu unutar liste listati lijevo-desno (_swipe_), a liste sadržaja se izlistavaju na ekranu jedna ispod druge.    
+![Prikaz kataloga](https://i.imgur.com/1o2iBX4.png)    
+Slika 6. Prikaz kataloga sadržaja
+
+## Traka za highlight sadržaja
+Traka dostupna na glavnom ekranu, na vrhu ekrana. Sadržaji se mogu mijenjati lijevo-desno (_swipe_), a promjena je prikazana na slikama ispod.    
+![Highlights](https://i.imgur.com/1o2iBX4.png)
+![Highlights](https://i.imgur.com/UrM55Wp.png)
+![Highlights](https://i.imgur.com/eABbQab.png)    
+Slika 7-9. Prikaz izmjene _Highlights_ sadržaja
+
+## Pokretanje sadržaja
+Pokretanje sadržaja na ekranu, dostupan izbornik za upravljanje sadržajem.    
+![Pokretanje sadržaja](https://i.imgur.com/WZRyKlO.png)    
+Slika 10. Pokretanje sadržaja
+
+## Hamburger meni
+Izbornik dostupan na svim ekranima (osim _login_ i _player_ ekrana) u gornjem lijevom kutu ili _swipe-right_ od lijevog ruba ekrana.    
+![Hamburger meni](https://i.imgur.com/YzgmBdC.png)    
+Slika 11. Hamburger meni
