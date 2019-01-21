@@ -1,5 +1,6 @@
 # Projektna dokumentacija
-## Tim: AIR1815
+## WatchMe mobilna Android aplikacija
+### Tim: AIR1815
 ### Članovi tima:
 * Belcar David
 * Borovec Larisa
