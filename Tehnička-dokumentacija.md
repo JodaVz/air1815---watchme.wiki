@@ -1,3 +1,9 @@
+### Tablica sadržaja
+[SRS](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija/_edit#srs-software-requirements-specification)    
+[Korištene tehnologije i alati](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija/_edit#kori%C5%A1tene-tehnologije-i-alati)   
+[Arhitektura sustava i aplikacije](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija/_edit#arhitektura-sustava-i-aplikacije)    
+[Web API i baza podataka](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija/_edit#web-api-i-baza-podataka)    
+
 # <a name="__RefHeading___Toc378_463963125"></a>SRS (Software Requirements Specification)
 
 # <a name="__RefHeading___Toc380_463963125"></a>1.Uvod
@@ -92,7 +98,7 @@ Od hardverskog sučelja na mobilnom uređaju koje će pokretati aplikaciju bitno
 ## <a name="__RefHeading___Toc396_463963125"></a>2.2.Funkcije produkta
 
 Pri pokretanju aplikacije svakom je korisniku omogućen kataloški pregled video sadržajima. Odabirom na određeni sadržaj, otvara mu se prikaz sa detaljima na kojem je također moguće i pokrenuti odabrani sadržaj.
-![ERA model](https://i.imgur.com/6LeDpwY.png)
+![ERA model](https://i.imgur.com/6LeDpwY.png)    
 Slika 1. ERA model
 
 ## <a name="__RefHeading___Toc398_463963125"></a>2.3.Karakteristike korisnika
@@ -267,3 +273,9 @@ Dohvaća sve filmove.
 Dohvaća kategorije filma.
 
 Izvorni kod dostupan je na [linku](https://github.com/JodaVz/WatchMeServices.git).
+
+# <a name="__RefHeading___Toc432_463963125"></a>Dijagram klasa
+
+U nastavku je prikazan trenutni dijagram klasa, generiran u Android Studiu pomoću SimpleUML _plugin_-a. Kako se na projektu još uvijek radi, nisu prikazane sve klase i sve međuovisnosti.    
+![Slika 3. Dijagram klasa](https://i.imgur.com/j3ywplo.png)    
+
