@@ -245,11 +245,14 @@ Slika 1. Arhitektura sustava
 
 Aplikacija WatchMe instalira se na Android pametni telefon svakog korisnika. Aplikacija zahtijeva korištenje tehnologije za pristup internetu (Wi-Fi, 2G/3G/4G\LTE). Nakon pokretanja aplikacije ona putem interneta, na zahtjev korisnika, učitava podatke iz baze podataka. To radi preko Web API sučelja na način da šalje zahtjev sustavu za upravljanje bazom podataka (MS SQL Server). Sustav preko istog API-ja vraća odgovor aplikaciji, odnosno podatke koje je klijent zatražio putem aplikacije te ih mobilni uređaj prikazuje.
 
-Aplikaciju čine 2 modula: app modul i player modul (prikazano na slici 2).     
-![Arhitektura aplikacije](https://i.imgur.com/0kZlOWX.png)   
+Aplikaciju čine 3 modula: app modul, category modul i player modul (prikazano na slici 2).     
+![Arhitektura aplikacije](https://i.imgur.com/RN9yLUt.png)   
 Slika 2. Arhitektura aplikacije
 
-App modul implementira korisničko sučelje i služi za prikaz podataka koje dobiva korištenjem web API servisa te prikaz samog video sadržaja korištenjem player modula. Navedeni opis odnosi se na aplikaciju koja se instalira na svaki Android pametni telefon, pojedinačno za svakog korisnika.
+App modul implementira korisničko sučelje i služi za prikaz podataka koje dobiva korištenjem web API servisa te prikaz samog video sadržaja korištenjem player modula. Također postoji category modul koji služi za prikaz kataloga prema kategoriji (žanr) u Listview-u ili Gridview-u, ovisno o korisnikovim željama (dostupno u postavkama aplikacije). Navedeni opis odnosi se na aplikaciju koja se instalira na svaki Android pametni telefon, pojedinačno za svakog korisnika.
+
+# <a name="__RefHeading___Toc378_463963125"></a>Opis specifičnosti modula MediaPlayer
+Za potrebe naše aplikacije koristili smo ExoPlayer biblioteku koja omogućava izradu i modificiranje naprednije verzije MediaPlayera u odnosu na implementaciju u samom Androidu. Biblioteka je ostvarena kao dodatni modul player, koji sadrži PlayerActivity aktivnost koja upravlja pokretanjem sadržaja dostupnog putem URL poveznice. Kako bi se omogućilo dohvaćanje medijskog sadržaja potrebno je omogućiti ClearType tekst u modulu aplikacije kako bi se ispravno izvršio parse poveznice. Najbitnija metoda aktivnosti je initializePlayer() koja putem ExoPlayerFactory buildera instancira novi player i dodjeljuje mu sadržaj koji će emitirati (mogu biti razne vrste audio i video tipova datoteka). Kako bi MediaPlayer bio kompatibilan sa starijim verzijama androida za pokretanje i zaustavljanje se koriste metode onResume() i onPause(), dok to kod novijih verzija Androida obavljaju metode onStart() i onStop(). Dodatno prilagođavanje izgleda MediaPlayera moguće je putem activity_player.xml layout datoteke. U našoj aplikaciji player se pokreće putem novog intenta u app modulu, a poveznicu na sadržaj je moguće dodatno proslijediti putem bundle-a u intentu (za demonstraciju se koristi hard coded video url zbog nemogućnosti lakog pronalaska velikog broja dostupnih video datoteka).
 
 # <a name="__RefHeading___Toc432_463963125"></a>Web API i baza podataka
 
@@ -294,8 +297,8 @@ Izvorni kod dostupan je na [linku](https://github.com/JodaVz/WatchMeServices.git
 
 # <a name="__RefHeading___Toc432_463963125"></a>Dijagram klasa
 
-U nastavku je prikazan trenutni dijagram klasa, generiran u Android Studiu pomoću SimpleUML _plugin_-a. Kako se na projektu još uvijek radi, nisu prikazane sve klase i sve međuovisnosti.      
-![Dijagram klasa](https://i.imgur.com/j3ywplo.png)    
+U nastavku je prikazan trenutni dijagram klasa, generiran u Android Studiu pomoću SimpleUML _plugin_-a. MainActivity je glavna aktivnost aplikacije - to je aktivnost u kojoj se inicira početni kod aplikacije te se iz nje pokreću sve ostale akcije, poput pozivanja sučelja, pokretanja fragmenta i drugih aktivnosti i slično. U ovoj aplikaciji ona implementira dva sučelja, MoviesInterface i MovieDetailsInterface, a klasa Movie je dio aktivnosti. Klasa Movie služi za pohranu podataka o filmu, a njen dio je MovieDetails, fragment koji služi za prikaz detalja filma. Kao dio MoviesInterface pojavljuje se MovieViewPager, fragment koji služi za početni prikaz filmova nakon što se otvori aplikacija. MovieDetailsInterface je sučelje koje služi za prikaz ostalih elemenata aplikacije koji se preko tog sučelja pozivaju iz glavne aktivnosti MainActivity - MovieCategoryFragment koji se puni podacima pomoću CategoryAdapter-a te GridViewFragment i ListViewFragment koji se pune podacima pomoću GridAdapter-a i LinearAdapter-a. Posljednja dva fragmenta, GridViewFragment i ListViewFragment implementiraju modularno sučelje CategoryDetailsInterface koje služi za prikaz tih fragmenata - prikazuje se jedan tip fragmenta, ovisno o korisnikovim preferencijama odabranima u postavkama aplikacije (drawer menu - settings).     
+![Dijagram klasa](https://i.imgur.com/EhgxRw4.png)    
 Slika 3. Dijagram klasa
 
 # <a name="__RefHeading___Toc432_463963125"></a>Skice ekrana aplikacije
@@ -309,7 +312,7 @@ Implementirane funkcionalnosti bit će prikazane uz pomoć ekrana aplikacije te 
 
 ## Prijava korisnika
 Omogućuje korisniku ulazak u aplikaciju putem korisničkog imena i lozinke. Registracija trenutno nije omogućena, stoga se za pristup aplikaciji (za testne svrhe) koriste podaci već upisani u bazu podataka. Ukoliko podaci nisu ispravni, pojavi se pop-up poruka da su upisani krivi login podaci.    
-![Login](https://i.imgur.com/ioUnyu8.png)    
+![Login](https://i.imgur.com/P7gkHRZ.png)    
 Slika 5. Prijava korisnika
 
 ## Prikaz kataloga sadržaja
@@ -334,5 +337,3 @@ Izbornik dostupan na svim ekranima (osim _login_ i _player_ ekrana) u gornjem li
 ![Hamburger meni](https://i.imgur.com/YzgmBdC.png)    
 Slika 11. Hamburger meni
 
-# <a name="__RefHeading___Toc378_463963125"></a>Opis specifičnosti modula MediaPlayer
-Za potrebe naše aplikacije koristili smo ExoPlayer biblioteku koja omogućava izradu i modificiranje naprednije verzije MediaPlayera u odnosu na implementaciju u samom Androidu. Biblioteka je ostvarena kao dodatni modul player, koji sadrži PlayerActivity aktivnost koja upravlja pokretanjem sadržaja dostupnog putem URL poveznice. Kako bi se omogućilo dohvaćanje medijskog sadržaja potrebno je omogućiti ClearType tekst u modulu aplikacije kako bi se ispravno izvršio parse poveznice. Najbitnija metoda aktivnosti je initializePlayer() koja putem ExoPlayerFactory buildera instancira novi player i dodjeljuje mu sadržaj koji će emitirati (mogu biti razne vrste audio i video tipova datoteka). Kako bi MediaPlayer bio kompatibilan sa starijim verzijama androida za pokretanje i zaustavljanje se koriste metode onResume() i onPause(), dok to kod novijih verzija Androida obavljaju metode onStart() i onStop(). Dodatno prilagođavanje izgleda MediaPlayera moguće je putem activity_player.xml layout datoteke. U našoj aplikaciji player se pokreće putem novog intenta u app modulu, a poveznicu na sadržaj je moguće dodatno proslijediti putem bundle-a u intentu (za demonstraciju se koristi hard coded video url zbog nemogućnosti lakog pronalaska velikog broja dostupnih video datoteka).
