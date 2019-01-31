@@ -7,7 +7,6 @@
 [Opis specifičnosti Azure App Service i SQL Server]()     
 [Web API i baza podataka](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#web-api-i-baza-podataka)    
 [Dijagram klasa](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#dijagram-klasa)    
-[Skice ekrana aplikacije](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#skice-ekrana-aplikacije)    
 [Implementirane funkcionalnosti](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#implementirane-funkcionalnosti)       
 [Opis specifičnosti modula MediaPlayer](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#opis-specifi%C4%8Dnosti-modula-mediaplayer)
 
@@ -107,25 +106,33 @@ Od hardverskog sučelja na mobilnom uređaju koje će pokretati aplikaciju bitno
 Pri pokretanju aplikacije svakom je korisniku omogućen kataloški pregled video sadržajima. Odabirom na određeni sadržaj, otvara mu se prikaz sa detaljima na kojem je također moguće i pokrenuti odabrani sadržaj. Za bolje razumijevanje u nastavku je dan navigacijski dijagram početnih funkcionalnosti.    
 
 ![Navigacijski dijagram](https://i.imgur.com/XQI1brA.png)    
-Slika 1. Navigacijski dijagram početnih funkcionalnosti
+Slika 1. Navigacijski dijagram početnih funkcionalnosti    
+Glavne funkcionalnosti    
+* Prikaz kataloga sadržaja - na glavnom ekranu potrebno je prikazati katalog sadržaja koji se sastoji od lista sadržaja - liste se definiraju prema nekom obilježju, npr. popularno, preporuka, prema žanrovima, filmovi, serije, itd. Liste se prikazuju jedna ispod druge, a sadržaj liste lista se lijevo-desno. Odabirom sadržaja otvara se ekran prikaza detalja sadržaja.
+* Prikaz detalja sadržaja - ekran za prikaz detalja o sadržaju, poput opisa filma/serije, žanra, ocjene, komentara korisnika, pregled sličnih sadržaja. Služi za pristup ekranu za pokretanje sadržaja.
+* Pokretanje sadržaja na ekranu detalja - s ekrana detalja otvara se novi ekran na kojem se reproducira odabrani sadržaj.
+_______________
+Dodatne funkcionalnosti    
+* Registracija i prijava korisnika - služi za registriranje i prijavu korisnika u aplikaciju. Ukoliko podaci za prijavu nisu točni, ispisuje se određena poruka.
+* Highlight sadržaji - sadržaji koji se prikazuju na vrhu glavnog ekrana, isti za sve korisnike, odabir administratora (najpopularniji, novi, najbolje ocijenjeni sadržaji)
+* Personalizirani prikaz sadržaja - mogućnost aplikacije da na glavnom zaslonu prikazuje sadržaje slične onima koje je korisnik prethodno gledao/pretraživao
+* Watchlista korisnika - lista u koju korisnik sam dodaje željene sadržaje
+* Filtriranje sadržaja (tražilica) - mogućnost pretraživanja baze podataka
+* Ocjenjivanje sadržaja - mogućnost ocjenjivanja pogledanog sadržaja
+* Dvojezičnost aplikacije - aplikacija na engleskom i hrvatskom jeziku
 
-Glavne funkcionalnosti aplikacije su:
-* Prikaz kataloga sadržaja
-* Prikaz detalja sadržaja
-* Pokretanje sadržaja na ekranu detalja    
+Edit: Zbog problema s glavnim funkcionalnostima, neće biti implementirane sve dodatne funkcionalnosti. 
+   
 
-Dodatne funkcionalnosti koje se planiraju implementirati:
-* Registracija i prijava korisnika
-* Highlight sadržaji prikazani iznad kataloga (isti za sve korisnike)
-* Personalizirani prikaz sadržaja
-* Watchlista korisnika
-* Filtriranje sadržaja - tražilica
-* Ocjenjivanje sadržaja
-* Dvojezičnost aplikacije (eng., hrv.)    
+### <a name="__RefHeading___Toc432_463963125"></a> 2.2.1. Skice ekrana aplikacije
+Na slici 4 prikazane su digitalizirane skice ekrana aplikacije (početne skice dostupne na [Trello ploči](https://trello.com/c/nYOV9qik/1-mockup)). Skice su povezane prema navigacijskom dijagramu te su izrađene skice koje sadrže obvezne funkcionalnosti aplikacije. Ostale skice bit će izrađene nakon odabira dodatnih funkcionalnosti koje će se implementirati.    
+![Skice ekrana](https://i.imgur.com/mli0PK7.png)    
+Slika 2. _Wireframeovi_ aplikacije WatchMe    
+Tokom izrade aplikacije kao funkcionalnost dodana je prijava korisnika koja nije prikazana u ovom dijagramu, a dolazi prije otvaranja glavnog zaslona aplikacije - nakon što se korisnik prijavi, otvara se ekran s prikazom kataloga. Na prikazu kataloga se na vrhu prikazuju izdvojeni sadržaji, a ispod toga se prikazuju sadržaji grupirani prema nekoj osobini - popularno, preporučeno, prema žanru. Klikom na određeni sadržaj otvara se ekran za pregled detalja sadržaja, bilo film ili serija. Kod filmova  su dostupni i komentari i popis sličnih filmova. Klikom na sadržaj otvara se ekran za prikaz sadržaja koji ovdje nije prikazan jer sadrži samo video player, odnosno prikaz sadržaja. Također, sa svih ekrana moguće je otvoriti hamburger meni koji omogućuje navigaciju kroz aplikaciju te je moguće otići na ekran s filmovima, serijama, Watch listu, postavke i odjavu.
 
 Podaci s kojima aplikacija radi spremaju se u MS SQL bazu na Azure _host_-u prema sljedećem ERA modelu.    
 ![ERA model](https://i.imgur.com/6LeDpwY.png)    
-Slika 2. ERA model
+Slika 3. ERA model
 
 ## <a name="__RefHeading___Toc398_463963125"></a>2.3.Karakteristike korisnika
 
@@ -311,12 +318,6 @@ Izvorni kod dostupan je na [linku](https://github.com/JodaVz/WatchMeServices.git
 U nastavku je prikazan trenutni dijagram klasa, generiran u Android Studiu pomoću SimpleUML _plugin_-a. MainActivity je glavna aktivnost aplikacije - to je aktivnost u kojoj se inicira početni kod aplikacije te se iz nje pokreću sve ostale akcije, poput pozivanja sučelja, pokretanja fragmenta i drugih aktivnosti i slično. U ovoj aplikaciji ona implementira dva sučelja, MoviesInterface i MovieDetailsInterface, a klasa Movie je dio aktivnosti. Klasa Movie služi za pohranu podataka o filmu, a njen dio je MovieDetails, fragment koji služi za prikaz detalja filma. Kao dio MoviesInterface pojavljuje se MovieViewPager, fragment koji služi za početni prikaz filmova nakon što se otvori aplikacija. MovieDetailsInterface je sučelje koje služi za prikaz ostalih elemenata aplikacije koji se preko tog sučelja pozivaju iz glavne aktivnosti MainActivity - MovieCategoryFragment koji se puni podacima pomoću CategoryAdapter-a te GridViewFragment i ListViewFragment koji se pune podacima pomoću GridAdapter-a i LinearAdapter-a. Posljednja dva fragmenta, GridViewFragment i ListViewFragment implementiraju modularno sučelje CategoryDetailsInterface koje služi za prikaz tih fragmenata - prikazuje se jedan tip fragmenta, ovisno o korisnikovim preferencijama odabranima u postavkama aplikacije (drawer menu - settings).     
 ![Dijagram klasa](https://i.imgur.com/EhgxRw4.png)    
 Slika 3. Dijagram klasa
-
-# <a name="__RefHeading___Toc432_463963125"></a>Skice ekrana aplikacije
-Na slici 4 prikazane su digitalizirane skice ekrana aplikacije (početne skice dostupne na [Trello ploči](https://trello.com/c/nYOV9qik/1-mockup)). Skice su povezane prema navigacijskom dijagramu te su izrađene skice koje sadrže obvezne funkcionalnosti aplikacije. Ostale skice bit će izrađene nakon odabira dodatnih funkcionalnosti koje će se implementirati.    
-![Skice ekrana](https://i.imgur.com/mli0PK7.png)    
-Slika 4. _Wireframeovi_ aplikacije WatchMe    
-Tokom izrade aplikacije kao funkcionalnost dodana je prijava korisnika koja nije prikazana u ovom dijagramu, a dolazi prije otvaranja glavnog zaslona aplikacije - nakon što se korisnik prijavi, otvara se ekran s prikazom kataloga. Na prikazu kataloga se na vrhu prikazuju izdvojeni sadržaji, a ispod toga se prikazuju sadržaji grupirani prema nekoj osobini - popularno, preporučeno, prema žanru. Klikom na određeni sadržaj otvara se ekran za pregled detalja sadržaja, bilo film ili serija. Kod filmova  su dostupni i komentari i popis sličnih filmova. Klikom na sadržaj otvara se ekran za prikaz sadržaja koji ovdje nije prikazan jer sadrži samo video player, odnosno prikaz sadržaja. Također, sa svih ekrana moguće je otvoriti hamburger meni koji omogućuje navigaciju kroz aplikaciju te je moguće otići na ekran s filmovima, serijama, Watch listu, postavke i odjavu.
 
 # <a name="__RefHeading___Toc432_463963125"></a>Implementirane funkcionalnosti
 Implementirane funkcionalnosti bit će prikazane uz pomoć ekrana aplikacije te uz opise zahtjeva funkcionalnosti.
