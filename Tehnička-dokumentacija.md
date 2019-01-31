@@ -6,6 +6,7 @@
 [Dijagram klasa](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#dijagram-klasa)    
 [Skice ekrana aplikacije](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#skice-ekrana-aplikacije)    
 [Implementirane funkcionalnosti](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#implementirane-funkcionalnosti)
+[Opis specifičnosti modula MediaPlayer](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#opis-specifi%C4%8Dnosti-modula-mediaplayer)
 
 # <a name="__RefHeading___Toc378_463963125"></a>SRS (Software Requirements Specification)
 
@@ -332,3 +333,6 @@ Slika 10. Pokretanje sadržaja
 Izbornik dostupan na svim ekranima (osim _login_ i _player_ ekrana) u gornjem lijevom kutu ili _swipe-right_ od lijevog ruba ekrana.    
 ![Hamburger meni](https://i.imgur.com/YzgmBdC.png)    
 Slika 11. Hamburger meni
+
+# <a name="__RefHeading___Toc378_463963125"></a>Opis specifičnosti modula MediaPlayer
+
