@@ -175,52 +175,79 @@ Mobilni uređaji u sustavu (s aplikacijom) koriste istu bazu podataka. Na taj na
 
 ### <a name="__RefHeading___Toc416_463963125"></a>3.2.1.Kataloški pregled sadržaja
 
-| Opis i prioritet | Omogućuje pregled sadržaja dostupnog u aplikaciji. Visoki prioritet. |
-
-#### 3.2.1.1. Opis i prioritet
-              Omogućuje pregled sadržaja dostupnog u aplikaciji. Visoki prioritet.
-#### 3.2.1.2. Sekvence Podražaja/Odgovor 
-              Korisnik želi pregledati dostupni sadržaj.  / Omogućuje  se pregled sadržaja.
-#### 3.2.1.3. Funkcijski zahtjevi
-              REQ-1: Pregled dostupnog sadržaja
-              REQ-2: Odabir sadržaja i omogućavanje odlaska na detalje sadržaja
+<table style="height: 97px; width: 692px;">
+<tbody>
+<tr style="height: 6px;">
+<td style="width: 137px; height: 6px;">Opis i prioritet</td>
+<td style="width: 539px; height: 6px;">Omogućuje pregled sadržaja dostupnog u aplikaciji. Visoki prioritet.</td>
+</tr>
+<tr style="height: 18px;">
+<td style="width: 137px; height: 18px;">Sekvence Podražaja/Odgovor</td>
+<td style="width: 539px; height: 18px;">Korisnik želi pregledati dostupni sadržaj. / Omogućuje se pregled sadržaja.</td>
+</tr>
+<tr style="height: 18px;">
+<td style="width: 137px; height: 18px;">Funkcijski zahtjevi</td>
+<td style="width: 539px; height: 18px;">REQ-1: Pregled dostupnog sadržaja<br /> REQ-2: Odabir sadržaja i omogućavanje odlaska na detalje sadržaja</td>
+</tr>
+</tbody>
+</table>
 
 ### <a name="__RefHeading___Toc418_463963125"></a>3.2.2.Detalji odabranog sadržaja
 
-#### 3.2.2.1. Opis i prioritet
-              Omogućuje prikaz detalja sadržaja kojeg je odabrao korisnik. Srednji prioritet.
-#### 3.2.2.2. Sekvence Podražaja/Odgovor 
-              Korisnik želi vidjeti detalje o odabranom sadržaju. / Prikazuju se detalji odabranog sadržaja.
-#### 3.2.2.3. Funkcijski zahtjevi
-              REQ-1: Prikaz detalja sadržaja
+<table style="height: 97px; width: 692px;">
+<tbody>
+<tr style="height: 6px;">
+<td style="width: 137px; height: 6px;">Opis i prioritet</td>
+<td style="width: 539px; height: 6px;">Omogućuje prikaz detalja sadržaja kojeg je odabrao korisnik. Srednji prioritet.</td>
+</tr>
+<tr style="height: 18px;">
+<td style="width: 137px; height: 18px;">Sekvence Podražaja/Odgovor</td>
+<td style="width: 539px; height: 18px;">Korisnik želi vidjeti detalje o odabranom sadržaju. / Prikazuju se detalji odabranog sadržaja.</td>
+</tr>
+<tr style="height: 18px;">
+<td style="width: 137px; height: 18px;">Funkcijski zahtjevi</td>
+<td style="width: 539px; height: 18px;">REQ-1: Prikaz detalja sadržaja</td>
+</tr>
+</tbody>
+</table>
 
 ### <a name="__RefHeading___Toc420_463963125"></a>3.2.3.Filtriranje sadržaja
 
-#### 3.2.3.1. Opis i prioritet
-              Omogućuje filtriranje sadržaja prema ključnim riječima te kategorijama Visoki prioritet.
-#### 3.2.3.2. Sekvence Podražaja/Odgovor 
-    	      Korisnik želi filtrirati sadržaj. / Omogućuje se filtriranje sadržaja.          
-#### 3.2.3.3. Funkcijski zahtjevi
-              REQ-1: Filtriranje sadržaja prema ključnim riječima
-              REQ-2: Filtriranje sadržaja prema kategorijama
+<table style="height: 97px; width: 661px;">
+<tbody>
+<tr style="height: 6px;">
+<td style="width: 137px; height: 6px;">Opis i prioritet</td>
+<td style="width: 510px; height: 6px;">Omogućuje filtriranje sadržaja prema ključnim riječima te kategorijama Visoki prioritet.</td>
+</tr>
+<tr style="height: 18px;">
+<td style="width: 137px; height: 18px;">Sekvence Podražaja/Odgovor</td>
+<td style="width: 510px; height: 18px;">Korisnik želi filtrirati sadržaj. / Omogućuje se filtriranje sadržaja.</td>
+</tr>
+<tr style="height: 18px;">
+<td style="width: 137px; height: 18px;">Funkcijski zahtjevi</td>
+<td style="width: 510px; height: 18px;">REQ-1: Filtriranje sadržaja prema ključnim riječima<br /> REQ-2: Filtriranje sadržaja prema kategorijama</td>
+</tr>
+</tbody>
+</table>
 
-### <a name="__RefHeading___Toc422_463963125"></a>3.2.4.Watch lista
+### <a name="__RefHeading___Toc424_463963125"></a>3.2.4.Implementacija video-playera
 
-#### 3.2.4.1. Opis i prioritet
-              Omogućuje korisniku da spremi popis filmova/serija koje želi gledati. Srednji prioritet.
-#### 3.2.4.2. Sekvence Podražaja/Odgovor 
-	      Korisnik želi spremiti film/seriju za gledanje. / Omogućuje spremanje wacth liste.
-#### 3.2.4.3. Funkcijski zahtjevi
-              REQ-1: Spremanje watch liste
-
-### <a name="__RefHeading___Toc424_463963125"></a>3.2.5.Implementacija video-playera
-
-#### 3.2.5.1. Opis i prioritet
-              Omogućuje korisniku gledanje video sadržaja dostupnog u aplikaciji. Visoki prioritet.
-#### 3.2.5.2. Sekvence Podražaja/Odgovor 
-              Zaposlenik želi gledati video sadržaj. / Omogućuje se gledanje video sadržaja.
-#### 3.2.5.3. Funkcijski zahtjevi
-              REQ-1: Gledanje video sadržaja
+<table style="height: 97px; width: 692px;">
+<tbody>
+<tr style="height: 6px;">
+<td style="width: 137px; height: 6px;">Opis i prioritet</td>
+<td style="width: 539px; height: 6px;">Omogućuje korisniku gledanje video sadržaja dostupnog u aplikaciji. Visoki prioritet.</td>
+</tr>
+<tr style="height: 18px;">
+<td style="width: 137px; height: 18px;">Sekvence Podražaja/Odgovor</td>
+<td style="width: 539px; height: 18px;">Zaposlenik želi gledati video sadržaj. / Omogućuje se gledanje video sadržaja.</td>
+</tr>
+<tr style="height: 18px;">
+<td style="width: 137px; height: 18px;">Funkcijski zahtjevi</td>
+<td style="width: 539px; height: 18px;">REQ-1: Gledanje video sadržaja</td>
+</tr>
+</tbody>
+</table>
 
 ## <a name="__RefHeading___Toc426_463963125"></a>3.3.Zahtjevi performansa
 
@@ -267,7 +294,18 @@ Za potrebe naše aplikacije koristili smo ExoPlayer biblioteku koja omogućava i
 
 # <a name="__RefHeading___Toc378_463963125"></a>Opis specifičnosti modula Category
 Modul _Category_ služi za modularno prikazivanje kataloga prema kategoriji filma (prema trenutnoj bazi žanr filma čini kategoriju). Implementiran je putem praznog sučelja koje služi za pokretanje jednog od dvaju fragmenata - modularnost je zamišljena kao polimorfizam. Kod implementacije iz _MainActivity_-ja prikazan je u nastavku.     
-![modularnost](https://i.imgur.com/M369xxS.png)         
+```
+switchPref = sharedPref.getBoolean
+       (Settings.KEY_PREF_EXAMPLE_SWITCH, false);
+CategoryDetailsInterface frag;
+if (switchPref) {
+     frag = GridViewFragment.newInstance(name, movies);
+} else {
+     frag = ListViewFragment.newInstance(name, movies);
+}
+getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container,
+     (Fragment) frag).addToBackStack("gridLayout").commit();
+```            
 _switchPref_ čita informaciju je li korisnik odabrao _Gridview(true)_ ili _Listview(false)_. Zatim deklarira novo sučelje tipa CategoryDetailsInterface i ovisno o postavkama instancira pomoću sučelja odgovarajući fragment, koji se zatim pokreće. 
 Modul čini samo navedeno sučelje jer se pokretanjem određenih fragmenata podaci u njima prikazuju na isti način kao i u ostatku aplikacije te se pruža mogućnost klika na film koji otvara prikaz detalja filma (gdje se film može pokrenuti), što čini dio same aplikacije te samim time svi dijelovi osim sučelja nisu neovisni od ostatka aplikacije.
 
@@ -278,40 +316,102 @@ Kako bismo uopće mogli koristiti našu  aplikaciju, potrebni su nam podaci. Kak
 
 Web API se razvija na C# platformi (Microsoft Visual Studio 2017) koristeći Microsoft Azure App Service. Korištena je MS SQL baza podataka kreirana u Microsoft SQL Server Management Studio 2017, a kao host za bazu korišten je Microsoft Azure SQL Server. Servisi korišteni u dosadašnjoj fazi razvoja su:    
 
-`[HttpGet]`    
-`[Route("users/{id:int}")]`    
-`GetUserById`    
+```
+[HttpGet]
+[Route("users/{id:int}")]    
+GetUserById   
+```
 Metoda koja dohvaća korisnika iz baze prema prosljeđenom IDu, serializira sve njegove vrijednosti u JSON format i vraća ga kao odgovor.    
-
-`[HttpGet]`    
-`[Route("users")]`   
-`GetAllUsers`    
+```
+[HttpGet] 
+[Route("users")]   
+GetAllUsers    
+```
 Metoda koja dohvaća sve korisnike.    
-
-`[HttpPost]`    
-`[Route("users/provjeri")]`   
-`SaveName`    
-Metoda kojom se prihvaćaju podaci iz mobilne aplikacije koji se koriste u sljedećoj metodi.  
-
-`[HttpGet]`    
-`[Route("users/provjeri")]`   
-`ProvjeriKorisnika`   
+```
+[HttpPost]    
+[Route("users/provjeri")]   
+SaveName    
+```
+Metoda kojom se prihvaćaju podaci iz mobilne aplikacije u bazu koji se koriste u sljedećoj metodi.  
+```
+[HttpGet]    
+[Route("users/provjeri")]  
+ProvjeriKorisnika  
+```
 Metoda za provjeru korisnika u bazi. 
-
-`[HttpGet]`   
-`[Route("sadrzaj/{id:int}")]`   
-`GetMovieById`   
+```
+[HttpGet]   
+[Route("sadrzaj/{id:int}")]   
+GetMovieById   
+```
 Dohvaća film prema ID.
-
-`[HttpGet]`   
-`[Route("sadrzaj")]`   
-`GetAllMovies`   
+```
+[HttpGet]   
+[Route("sadrzaj")]   
+GetAllMovies  
+```
 Dohvaća sve filmove.
-
-`[HttpGet]`   
-`[Route("sadrzaj/dohvati_kategorije")]`   
-`GetCategories`   
+```
+[HttpGet]  
+[Route("sadrzaj/dohvati_kategorije")]  
+GetCategories
+```   
 Dohvaća kategorije filma.
+```
+[HttpGet]    
+[Route("sadrzaj/dohvati_prema_kategoriji")]    
+GetMoviesByCategory
+```    
+Dohvaća filmove prema kategoriji.
+```
+[HttpGet]     
+[Route("sadrzaj/dohvati_kategorije_filmova")]     
+GetCategoryMovies
+```
+Dohvaća sve filmove svih kategorija i ukupne ocjene svakog filma.
+```
+[HttpPost]    
+[Route("feedback/spremi_ocjenu")]    
+SaveMovieFeedback    
+```
+Metoda za slanje ocjene na server.
+```
+[HttpPost]    
+[Route("feedback/spremi_komentar")]    
+SaveMovieComment    
+```
+Metoda za slanje komentara na server.
+```
+[HttpGet]    
+[Route("feedback/spremi_komentar")]    
+DodajKomentar    
+```
+Metoda za spremanje komentara u bazu.
+```
+[HttpGet]    
+[Route("feedback/spremi_ocjenu")]    
+DodajRating   
+```
+Metoda za spremanje ocjene u bazu.
+```
+[HttpGet]    
+[Route("feedback/provjeri_ocjenu")]    
+ProvjeriRating
+```    
+Metoda za vraćanje status koda ovisno o korisnikovoj ocjeni filma.
+```
+[HttpGet]   
+[Route("feedback/dohvati_komentare")]    
+GetMovieComments
+```    
+Metoda za dohvaćanje komentara filma.
+```
+[HttpGet]   
+[Route("feedback/dohvati_rating")]    
+GetMovieRating
+```   
+Metoda za dohvaćanje ocjene filma.
 
 Izvorni kod dostupan je na [linku](https://github.com/JodaVz/WatchMeServices.git).
 
