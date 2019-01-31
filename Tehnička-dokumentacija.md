@@ -2,7 +2,8 @@
 [SRS](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#srs-software-requirements-specification)    
 [Korištene tehnologije i alati](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#kori%C5%A1tene-tehnologije-i-alati)   
 [Arhitektura sustava i aplikacije](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#arhitektura-sustava-i-aplikacije)    
-
+[Opis specifičnosti modula MediaPlayer](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#opis-specifi%C4%8Dnosti-modula-mediaplayer)    
+[Opis specifičnosti modula Category]
 [Web API i baza podataka](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#web-api-i-baza-podataka)    
 [Dijagram klasa](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#dijagram-klasa)    
 [Skice ekrana aplikacije](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#skice-ekrana-aplikacije)    
@@ -254,6 +255,9 @@ App modul implementira korisničko sučelje i služi za prikaz podataka koje dob
 
 # <a name="__RefHeading___Toc378_463963125"></a>Opis specifičnosti modula MediaPlayer
 Za potrebe naše aplikacije koristili smo ExoPlayer biblioteku koja omogućava izradu i modificiranje naprednije verzije MediaPlayera u odnosu na implementaciju u samom Androidu. Biblioteka je ostvarena kao dodatni modul player, koji sadrži PlayerActivity aktivnost koja upravlja pokretanjem sadržaja dostupnog putem URL poveznice. Kako bi se omogućilo dohvaćanje medijskog sadržaja potrebno je omogućiti ClearType tekst u modulu aplikacije kako bi se ispravno izvršio parse poveznice. Najbitnija metoda aktivnosti je initializePlayer() koja putem ExoPlayerFactory buildera instancira novi player i dodjeljuje mu sadržaj koji će emitirati (mogu biti razne vrste audio i video tipova datoteka). Kako bi MediaPlayer bio kompatibilan sa starijim verzijama androida za pokretanje i zaustavljanje se koriste metode onResume() i onPause(), dok to kod novijih verzija Androida obavljaju metode onStart() i onStop(). Dodatno prilagođavanje izgleda MediaPlayera moguće je putem activity_player.xml layout datoteke. U našoj aplikaciji player se pokreće putem novog intenta u app modulu, a poveznicu na sadržaj je moguće dodatno proslijediti putem bundle-a u intentu (za demonstraciju se koristi hard coded video url zbog nemogućnosti lakog pronalaska velikog broja dostupnih video datoteka).
+
+# <a name="__RefHeading___Toc378_463963125"></a>Opis specifičnosti modula Category
+
 
 # <a name="__RefHeading___Toc432_463963125"></a>Web API i baza podataka
 
