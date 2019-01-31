@@ -4,11 +4,10 @@
 [Arhitektura sustava i aplikacije](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#arhitektura-sustava-i-aplikacije)    
 [Opis specifičnosti modula MediaPlayer](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#opis-specifi%C4%8Dnosti-modula-mediaplayer)    
 [Opis specifičnosti modula Category](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#opis-specifi%C4%8Dnosti-modula-category)    
-[Opis specifičnosti Azure App Service i SQL Server]()     
+[Opis specifičnosti Azure App Service i SQL Server](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#opis-specifi%C4%8Dnosti-azure-app-service-i-sql-server)     
 [Web API i baza podataka](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#web-api-i-baza-podataka)    
 [Dijagram klasa](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#dijagram-klasa)    
 [Implementirane funkcionalnosti](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#implementirane-funkcionalnosti)       
-[Opis specifičnosti modula MediaPlayer](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#opis-specifi%C4%8Dnosti-modula-mediaplayer)
 
 # <a name="__RefHeading___Toc378_463963125"></a>SRS (Software Requirements Specification)
 
@@ -176,6 +175,8 @@ Mobilni uređaji u sustavu (s aplikacijom) koriste istu bazu podataka. Na taj na
 
 ### <a name="__RefHeading___Toc416_463963125"></a>3.2.1.Kataloški pregled sadržaja
 
+| Opis i prioritet | Omogućuje pregled sadržaja dostupnog u aplikaciji. Visoki prioritet. |
+
 #### 3.2.1.1. Opis i prioritet
               Omogućuje pregled sadržaja dostupnog u aplikaciji. Visoki prioritet.
 #### 3.2.1.2. Sekvence Podražaja/Odgovor 
@@ -271,6 +272,7 @@ _switchPref_ čita informaciju je li korisnik odabrao _Gridview(true)_ ili _List
 Modul čini samo navedeno sučelje jer se pokretanjem određenih fragmenata podaci u njima prikazuju na isti način kao i u ostatku aplikacije te se pruža mogućnost klika na film koji otvara prikaz detalja filma (gdje se film može pokrenuti), što čini dio same aplikacije te samim time svi dijelovi osim sučelja nisu neovisni od ostatka aplikacije.
 
 # <a name="__RefHeading___Toc378_463963125"></a>Opis specifičnosti Azure App Service i SQL Server
+Kako bismo uopće mogli koristiti našu  aplikaciju, potrebni su nam podaci. Kako se aplikacija vrti na mobilnom uređaju, potrebno je da isti budu odvojeni od glavne aplikacije kako ju ne bi usporavali. Za takav rad, potrebna nam je odvojena baza podataka te server za dohvaćanje i procesiranje istih. Servis za Cloud Computing firme "Microsoft" pod nazivom Azure nam je omogućio oba dvije funkcionalnosti. Podržana baza MSSQL je izuzetno intuitivna i vrlo laka za rad ukoliko ste upoznati sa vrlo dobro poznatom MySQL bazom. Za dohvaćanje tih podataka korištena je druga funkcionalnost, odnosno RESTful API. Pomoću GET I POST metoda, on služi kao posrednik između baze i same aplikacije. Naše trenutno iskustvo je relativno loše. Servis je vrlo spor i vrlo limitiran, no mi smo uzeli najjeftiniji plan plaćanja te je potrebno i tu činjenicu uzeti u obzir.
 
 # <a name="__RefHeading___Toc432_463963125"></a>Web API i baza podataka
 
@@ -315,7 +317,7 @@ Izvorni kod dostupan je na [linku](https://github.com/JodaVz/WatchMeServices.git
 
 # <a name="__RefHeading___Toc432_463963125"></a>Dijagram klasa
 
-U nastavku je prikazan trenutni dijagram klasa, generiran u Android Studiu pomoću SimpleUML _plugin_-a. MainActivity je glavna aktivnost aplikacije - to je aktivnost u kojoj se inicira početni kod aplikacije te se iz nje pokreću sve ostale akcije, poput pozivanja sučelja, pokretanja fragmenta i drugih aktivnosti i slično. U ovoj aplikaciji ona implementira dva sučelja, MoviesInterface i MovieDetailsInterface, a klasa Movie je dio aktivnosti. Klasa Movie služi za pohranu podataka o filmu, a njen dio je MovieDetails, fragment koji služi za prikaz detalja filma. Kao dio MoviesInterface pojavljuje se MovieViewPager, fragment koji služi za početni prikaz filmova nakon što se otvori aplikacija. MovieDetailsInterface je sučelje koje služi za prikaz ostalih elemenata aplikacije koji se preko tog sučelja pozivaju iz glavne aktivnosti MainActivity - MovieCategoryFragment koji se puni podacima pomoću CategoryAdapter-a te GridViewFragment i ListViewFragment koji se pune podacima pomoću GridAdapter-a i LinearAdapter-a. Posljednja dva fragmenta, GridViewFragment i ListViewFragment implementiraju modularno sučelje CategoryDetailsInterface koje služi za prikaz tih fragmenata - prikazuje se jedan tip fragmenta, ovisno o korisnikovim preferencijama odabranima u postavkama aplikacije (drawer menu - settings).     
+U nastavku je prikazan trenutni dijagram klasa, generiran u _Android Studiu_ pomoću SimpleUML _plugin_-a. _MainActivity_ je glavna aktivnost aplikacije - to je aktivnost u kojoj se socijalizira početni kod aplikacije te se iz nje pokreću sve ostale akcije, poput pozivanja sučelja, pokretanja fragmenta i drugih aktivnosti i slično. U ovoj aplikaciji ona implementira dva sučelja, _MoviesInterface_ i _MovieDetailsInterface_, a klasa _Movie_ je dio aktivnosti. Klasa _Movie_ služi za pohranu podataka o filmu, a njen dio je _MovieDetails_, fragment koji služi za prikaz detalja filma. Kao dio _MoviesInterface_ pojavljuje se _MovieViewPager_, fragment koji služi za početni prikaz filmova nakon što se otvori aplikacija. _MovieDetailsInterface_ je sučelje koje služi za prikaz ostalih elemenata aplikacije koji se preko tog sučelja pozivaju iz glavne aktivnosti _MainActivity_ - _MovieCategoryFragment_ koji se puni podacima pomoću _CategoryAdapter-_a te _GridViewFragment_ i _ListViewFragment_ koji se pune podacima pomoću _GridAdapter_-a i _LinearAdapter_-a. Posljednja dva fragmenta, _GridViewFragment_ i _ListViewFragment_ implementiraju modularno sučelje _CategoryDetailsInterface_ koje služi za prikaz tih fragmenata - prikazuje se jedan tip fragmenta, ovisno o korisnikovim preferencijama odabranima u postavkama aplikacije (_drawer menu - settings_).     
 ![Dijagram klasa](https://i.imgur.com/EhgxRw4.png)    
 Slika 3. Dijagram klasa
 
@@ -325,27 +327,41 @@ Implementirane funkcionalnosti bit će prikazane uz pomoć ekrana aplikacije te 
 ## Prijava korisnika
 Omogućuje korisniku ulazak u aplikaciju putem korisničkog imena i lozinke. Registracija trenutno nije omogućena, stoga se za pristup aplikaciji (za testne svrhe) koriste podaci već upisani u bazu podataka. Ukoliko podaci nisu ispravni, pojavi se pop-up poruka da su upisani krivi login podaci.    
 ![Login](https://i.imgur.com/P7gkHRZ.png)    
-Slika 5. Prijava korisnika
+Slika 4. Prijava korisnika
 
-## Prikaz kataloga sadržaja
-Omogućuje prikaz sadržaja na glavnom ekranu. Sadržaji se mogu unutar liste listati lijevo-desno (_swipe_), a liste sadržaja se izlistavaju na ekranu jedna ispod druge.    
-![Prikaz kataloga](https://i.imgur.com/1o2iBX4.png)    
+## Registracija korisnika
+Omogućava korisniku registraciju na način da korisnik unese potrebne podatke te klikne na gumb Register. Nakon što administrator dovrši registraciju korisnika, korisnik se može ulogirati u aplikaciju.    
+![registracija](https://i.imgur.com/fx7rezj.png)     
+Slika 5. Registracija korisnika
+
+## Traka za highlight sadržaja i prikaz kataloga sadržaja
+Traka za _highlight_ dostupna je na glavnom ekranu, na vrhu ekrana. Sadržaji se mogu mijenjati lijevo-desno (_swipe_), a prikazuje pet najbolje ocijenjenih filmova. Filtriranje najboljih pet implementirano je upitom nad bazom, odnosno, prilikom vraćanja svih filmova, oni su poredani prema ocjeni - oni s najboljim ocjenama su na početku liste te prvih pet čini TOP 5 filmova.     
+Prikaz kataloga sadržaja omogućuje prikaz sadržaja na glavnom ekranu. Sadržaji se mogu unutar liste listati lijevo-desno (_swipe_), a liste sadržaja se izlistavaju na ekranu jedna ispod druge.    
+![Prikaz kataloga](https://i.imgur.com/a8WRfWR.png)    
 Slika 6. Prikaz kataloga sadržaja
 
-## Traka za highlight sadržaja
-Traka dostupna na glavnom ekranu, na vrhu ekrana. Sadržaji se mogu mijenjati lijevo-desno (_swipe_), a promjena je prikazana na slikama ispod.    
-![Highlights](https://i.imgur.com/1o2iBX4.png)
-![Highlights](https://i.imgur.com/UrM55Wp.png)
-![Highlights](https://i.imgur.com/eABbQab.png)    
-Slika 7-9. Prikaz izmjene _Highlights_ sadržaja
-
 ## Pokretanje sadržaja
-Pokretanje sadržaja na ekranu, dostupan izbornik za upravljanje sadržajem.    
+Pokretanje sadržaja na ekranu, dostupan izbornik za upravljanje sadržajem. Implementacija ovog _playera_ čini poseban modul programa te je objašnjena u ranijem poglavlju ([link](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#opis-specifi%C4%8Dnosti-modula-mediaplayer)).     
 ![Pokretanje sadržaja](https://i.imgur.com/WZRyKlO.png)    
-Slika 10. Pokretanje sadržaja
+Slika 7. Pokretanje sadržaja
 
 ## Hamburger meni
-Izbornik dostupan na svim ekranima (osim _login_ i _player_ ekrana) u gornjem lijevom kutu ili _swipe-right_ od lijevog ruba ekrana.    
-![Hamburger meni](https://i.imgur.com/YzgmBdC.png)    
-Slika 11. Hamburger meni
+Izbornik dostupan na svim ekranima (osim _login_ i _player_ ekrana) u gornjem lijevom kutu ili _swipe-right_ od lijevog ruba ekrana. Služi za pristupanje ekranu s prikazom kataloga sadržaja za filmove i TV serije (TV serije su za kasniju implementaciju) te postavkama aplikacije.    
+![Hamburger meni](https://i.imgur.com/UOevhao.png)    
+Slika 8. Hamburger meni
 
+## Prikaz detalja sadržaja
+Prikaz, odnosno ekran koji se otvara kada korisnik u bilo kojem pregledu kataloga klikne na sliku odabranog filma. Prikazuje naslov filma, sliku, godinu izdavanja, ocjenu filma (_rating_), opis filma te komentare korisnika. Također, korisnik može ocijeniti film (samo jednom, ili _like _ili _dislike_) i ostaviti komentar. S ovog ekrana moguće je pokrenuti sadržaj klikom na sliku filma.    
+![detaljiFilma](https://i.imgur.com/n5g5kjU.png)    
+Slika 9. Prikaz detalja filma
+
+## Postavke aplikacije, Listview i Gridview prikaz kataloga sadržaja prema kategoriji filma
+Trenutno je u postavkama aplikacije dostupna samo postavka za odabir željenog prikaza kataloga filmova prema kategoriji. Aplikacija pamti postavljenu postavku prilikom ponovnog pokretanja aplikacije. Spomenuti katalog pokreće se klikom na ime kategorije u početnom prikazu svih kategorija.    
+![postavke](https://i.imgur.com/kfM7Aml.png)    
+Slika 10. Postavke aplikacije - odabir prikaza     
+Na slici ispod prikazan je _Listview_ katalog. Prikazuje sliku filma, naziv, ocjenu te godinu izdavanja.    
+![listview](https://i.imgur.com/pQIdFPC.png)     
+Slika 11. _Listview_ prikaz kataloga    
+Gridview je malo drugačiji od Listview-a i prikazuje samo sliku i naziv filma.    
+![gridview](https://i.imgur.com/iG65mmR.png)     
+Slika 12. _Gridview_ prikaz kataloga
