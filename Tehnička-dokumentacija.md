@@ -7,7 +7,7 @@
 [Opis specifičnosti Azure App Service i SQL Server](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#opis-specifi%C4%8Dnosti-azure-app-service-i-sql-server)     
 [Web API i baza podataka](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#web-api-i-baza-podataka)    
 [Dijagram klasa](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#dijagram-klasa)    
-[Implementirane funkcionalnosti](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#implementirane-funkcionalnosti)       
+[Implementirane funkcionalnosti i testni podaci](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#implementirane-funkcionalnosti)       
 
 # <a name="__RefHeading___Toc378_463963125"></a>SRS (Software Requirements Specification)
 
@@ -153,21 +153,26 @@ Pretpostavka je da će se aplikacija koristiti na mobilnim uređajima s Android 
 
 ## <a name="__RefHeading___Toc404_463963125"></a>3.1.Zahtjevi eksternog sučelja
 
-### <a name="__RefHeading___Toc406_463963125"></a>3.1.1.Korisničko sučelje
-
-Standardi dizajna za korisničko sučelje aplikacije slijede standarde za izradu Android aplikacija uz što je moguće jednostavniji i pregledniji dizajn za lakše snalaženje u aplikaciji. Aplikacija će se moći prilagođavati veličini ekrana na mobilnom uređaju. 
-
-### <a name="__RefHeading___Toc408_463963125"></a>3.1.2.Hardversko sučelje
-
-Aplikacija ne zahtjeva nikakav posebni hardver.
-
-### <a name="__RefHeading___Toc410_463963125"></a>3.1.3.Softversko sučelje
-
-Aplikacija će se povezivati na Microsoft Azure  na kojem će se nalaziti baza podataka čija je svrha skladištenje podataka potrebnih za rad aplikacije.
-
-### <a name="__RefHeading___Toc412_463963125"></a>3.1.4.Komunikacijsko sučelje
-
-Mobilni uređaji u sustavu (s aplikacijom) koriste istu bazu podataka. Na taj način sve promjene koje napravi jedan korisnik su vidljive i drugim korisnicima.
+<table style="height: 112px; width: 818px;">
+<tbody>
+<tr>
+<td style="width: 123px;">Korisničko sučelje</td>
+<td style="width: 685px;">Standardi dizajna za korisničko sučelje aplikacije slijede standarde za izradu Android aplikacija uz &scaron;to je moguće jednostavniji i pregledniji dizajn za lak&scaron;e snalaženje u aplikaciji. Aplikacija će se moći prilagođavati veličini ekrana na mobilnom uređaju.</td>
+</tr>
+<tr>
+<td style="width: 123px;">Hardversko sučelje</td>
+<td style="width: 685px;">Aplikacija ne zahtjeva nikakav posebni hardver.</td>
+</tr>
+<tr>
+<td style="width: 123px;">Softversko sučelje</td>
+<td style="width: 685px;">Aplikacija će se povezivati na Microsoft Azure na kojem će se nalaziti baza podataka čija je svrha skladi&scaron;tenje podataka potrebnih za rad aplikacije.</td>
+</tr>
+<tr>
+<td style="width: 123px;">Komunikacijsko sučelje</td>
+<td style="width: 685px;">Mobilni uređaji u sustavu (s aplikacijom) koriste istu bazu podataka. Na taj način sve promjene koje napravi jedan korisnik su vidljive i drugim korisnicima.</td>
+</tr>
+</tbody>
+</table>
 
 ## <a name="__RefHeading___Toc414_463963125"></a>3.2.Obilježja sustava
 
@@ -421,24 +426,142 @@ U nastavku je prikazan trenutni dijagram klasa, generiran u _Android Studiu_ pom
 ![Dijagram klasa](https://i.imgur.com/EhgxRw4.png)    
 Slika 3. Dijagram klasa
 
-# <a name="__RefHeading___Toc432_463963125"></a>Implementirane funkcionalnosti
-Implementirane funkcionalnosti bit će prikazane uz pomoć ekrana aplikacije te uz opise zahtjeva funkcionalnosti.
+# <a name="__RefHeading___Toc432_463963125"></a>Implementirane funkcionalnosti i testni podaci
+Implementirane funkcionalnosti bit će prikazane uz pomoć ekrana aplikacije te uz opise zahtjeva funkcionalnosti. Testni podaci navedeni su u tablici ispod:
+
+<table style="height: 67px; width: 159px;">
+<tbody>
+<tr style="height: 20px;">
+<td style="width: 120px; height: 20px; text-align: left;">korisničko ime</td>
+<td style="width: 39px; height: 20px; text-align: left;">test</td>
+</tr>
+<tr style="height: 26px;">
+<td style="width: 120px; height: 26px; text-align: left;">lozinka</td>
+<td style="width: 39px; height: 26px; text-align: left;">1</td>
+</tr>
+</tbody>
+</table>
 
 ## Prijava korisnika
 Omogućuje korisniku ulazak u aplikaciju putem korisničkog imena i lozinke. Registracija trenutno nije omogućena, stoga se za pristup aplikaciji (za testne svrhe) koriste podaci već upisani u bazu podataka. Ukoliko podaci nisu ispravni, pojavi se pop-up poruka da su upisani krivi login podaci.    
 ![Login](https://i.imgur.com/P7gkHRZ.png)    
-Slika 4. Prijava korisnika
+Slika 4. Prijava korisnika    
 
+Prijava korisnika implementirana je na način da je _LoginScreen_ aktivnost koja je postavljena kao početna aktivnost aplikacije. U toj aktivnosti u metodi `onClick` šalju se upisani podaci na bazu.
+```
+//Sending user input to webservice with POST
+webServiceCaller.email = textEmail;
+webServiceCaller.password = textPassword;
+webServiceCaller.postUserLogin();
+```
+Zatim se u metodi `userLogin` primi povratna informacija putem web API te se korisniku dozvoli ulaz u aplikaciju ako su podaci ispravni, u suprotnom se ispiše poruka o neispravnosti podataka te je i dalje aktivan `login` zaslon.
+```
+//Manage webservice response; 200 user can enter, anything else and user cannot enter
+        webServiceCaller.getUserLogin(new GetStatusCallback() {
+            @Override
+            public void onGetCode(int statusCode) {
+                if (statusCode == 200) {
+                    startActivity(intentLogin);
+                } else {
+                    Context context = getApplicationContext();
+                    CharSequence text = "Krivi login podaci!";
+                    int duration = Toast.LENGTH_SHORT;
+
+                    Toast toast = Toast.makeText(context, text, duration);
+                    toast.show();
+                }
+            }
+        });
+```
 ## Registracija korisnika
 Omogućava korisniku registraciju na način da korisnik unese potrebne podatke te klikne na gumb Register. Nakon što administrator dovrši registraciju korisnika, korisnik se može ulogirati u aplikaciju.    
 ![registracija](https://i.imgur.com/fx7rezj.png)     
 Slika 5. Registracija korisnika
+
+Za registraciju također postoji zasebna aktivnost _RegisterScreen_. Radi na sličan način kao aktivnost za prijavu: korisnik upiše podatke, aktivnost u metodi `onClick` pošalje na server putem webservisa podatke te zaprimi odgovor je li korisnik registriran ili nije.
 
 ## Traka za highlight sadržaja i prikaz kataloga sadržaja
 Traka za _highlight_ dostupna je na glavnom ekranu, na vrhu ekrana. Sadržaji se mogu mijenjati lijevo-desno (_swipe_), a prikazuje pet najbolje ocijenjenih filmova. Filtriranje najboljih pet implementirano je upitom nad bazom, odnosno, prilikom vraćanja svih filmova, oni su poredani prema ocjeni - oni s najboljim ocjenama su na početku liste te prvih pet čini TOP 5 filmova.     
 Prikaz kataloga sadržaja omogućuje prikaz sadržaja na glavnom ekranu. Sadržaji se mogu unutar liste listati lijevo-desno (_swipe_), a liste sadržaja se izlistavaju na ekranu jedna ispod druge.    
 ![Prikaz kataloga](https://i.imgur.com/a8WRfWR.png)    
 Slika 6. Prikaz kataloga sadržaja
+
+Prikaz kataloga otvara se iz _drawer menu_-a u metodi `onNavigationItemSelected`.
+```
+ NavigationView navigationView = findViewById(R.id.nav_view);
+        switch (item.getItemId()) {
+            case R.id.nav_movie:
+                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container,
+                        new MovieViewPager()).commit();
+                navigationView.setCheckedItem(R.id.nav_movie);
+                break;
+```
+Zatim se pokreće `MovieCategoryFragment` koji u metodi `onCreateView` dobije podatke o određenoj kategoriji koju prikazuje.
+```
+public class MovieCategoryFragment extends Fragment {
+//Getting data from selected category by getting arguments from bundle
+onCreateView
+
+//Creating bundle on new instance
+MovieCategoryFragment
+
+//Setting layoutManager and adapter on vertical recycle view for displaying movies
+onActivityCreated
+
+//Setting listener on MovieDetailsInterface
+onAttach
+}
+```
+_listener_ u metodi `onAttach` služi za otvaranje kataloškog prikaza filmova kada se klikne na ime kategorije. U metodi `onActivityCreated` postavlja se _layoutManager_ i `CategoryAdapter` koji popunjava vertikalni_ recyclerview_ za prikaz kategorija filmova.
+```
+public class CategoryAdapter extends RecyclerView.Adapter<CatMovieItemViewHolder> {
+//Inflating category_movie_item xml
+onCreateViewHolder
+
+//Binding movie to its position in recycler view and setting listener to check if movie is selected
+onBindViewHolder
+
+//Returning size of list of movies
+getItemCount
+}
+```
+Dijelovi _recyclerview_-a su fragmenti` MovieViewPager`, koji prikazuju ime te listu filmova kategorije.
+```
+public class MovieViewPager extends Fragment {
+//Inflating fragment_movies xml
+onCreateView
+
+//Setting adapter on view pager and filling container with categories
+onResume
+
+//Filling categoryFragContainer with MovieCategory(String catName, List<Movie> moviesInCategory) list
+fillCategories
+
+//Extracting movie image URL's from list of movies
+public void FillWithUrls
+
+//setting listener on MoviesInterface
+onAttach
+}
+```
+_listener_ u metodi `onAttach` služi za otvaranje prikaza detalja filma kada se klikne na sliku filma. Filmovi se u _recyclerview_-u pune  koji se pune `ViewPageAdapterom` uz pomoć `CatMovieItemViewHoldera`.
+```
+public class ViewPageAdapter extends PagerAdapter {
+//Setting image to item in recycler view
+instantiateItem
+
+//Returning length of image URL's
+getCount
+}
+
+public class CatMovieItemViewHolder extends RecyclerView.ViewHolder {
+//Initializing text and image views. Setting toast to display title of selected movie
+CatMovieItemViewHolder
+
+//Binding title, id and cover photo of a movie to it's corresponding text and image views
+bind
+}
+```
 
 ## Pokretanje sadržaja
 Pokretanje sadržaja na ekranu, dostupan izbornik za upravljanje sadržajem. Implementacija ovog _playera_ čini poseban modul programa te je objašnjena u ranijem poglavlju ([link](https://github.com/JodaVz/air1815---watchme/wiki/Tehni%C4%8Dka-dokumentacija#opis-specifi%C4%8Dnosti-modula-mediaplayer)).     
@@ -450,12 +573,83 @@ Izbornik dostupan na svim ekranima (osim _login_ i _player_ ekrana) u gornjem li
 ![Hamburger meni](https://i.imgur.com/UOevhao.png)    
 Slika 8. Hamburger meni
 
+Hamburger meni dio je` MainActivity`-ja.
+```
+ //Setting navigation view
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+
+        drawer = findViewById(R.id.drawer_layout);
+        NavigationView navigationView = findViewById(R.id.nav_view);
+        navigationView.setNavigationItemSelectedListener(this);
+
+        final ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(this, drawer, toolbar,
+                R.string.navigation_drawer_open, R.string.navigation_drawer_close);
+        drawer.addDrawerListener(toggle);
+        toggle.syncState();
+```
+Preko hamburger menija može se pristupiti filmovima, TV serijama (u budućnosti) i postavkama.
+```
+//Opening new fragments on different item selection in navigation view
+onNavigationItemSelected()
+(...)
+case R.id.nav_movie:(...)
+case R.id.nav_settings:(...)
+
+//By pressing back button on phone, drawer menu closes(if it's opened)
+onBackPressed
+```
+
 ## Prikaz detalja sadržaja
 Prikaz, odnosno ekran koji se otvara kada korisnik u bilo kojem pregledu kataloga klikne na sliku odabranog filma. Prikazuje naslov filma, sliku, godinu izdavanja, ocjenu filma (_rating_), opis filma te komentare korisnika. Također, korisnik može ocijeniti film (samo jednom, ili _like _ili _dislike_) i ostaviti komentar. S ovog ekrana moguće je pokrenuti sadržaj klikom na sliku filma.    
 ![detaljiFilma](https://i.imgur.com/n5g5kjU.png)    
 Slika 9. Prikaz detalja filma
 
-## Postavke aplikacije, Listview i Gridview prikaz kataloga sadržaja prema kategoriji filma
+Prikaz detalja filma sastoji se od nekoliko metoda koje su uz komentare navedene u nastavku.
+```
+public class MovieDetails extends Fragment {
+//Inflating activity_movie_details xml
+onCreateView
+
+//Initializing text and item views and setting all the listeners
+onResume
+
+//Binding title, year, details, cover photo to a movie
+bind
+
+//Starting media player on the click of movie image
+SetPlayerListener
+
+//Expanding and shrinking details of the movie
+SetViewMoreButtonListener
+
+//Disabling user input after like is clicked and sending user input to webservice
+SetLikeButtonListener
+
+//Disabling user input after dislike is clicked and sending user input to webservice
+SetDislikeButtonListener
+
+//Setting a listener that disables comment button after user sends a comment
+setCommentButtonListener
+
+//This method confirms user post and writes data to database; returns code after finishing
+getUserRating
+
+//This method confirms user post and writes data to database; returns code after finishing
+getUserComment
+
+//Getting all comments from webservice for the chosen movie to display
+getAllComments
+
+//Pinging webservice to notify it about the currently selected movie
+AzureSender
+
+//Listening for webservice response on whether user liked, disliked or didn't do either on a current movie
+AzureListener
+}
+```
+
+## Postavke aplikacije, _Listview_ i _Gridview_ prikaz kataloga sadržaja prema kategoriji filma
 Trenutno je u postavkama aplikacije dostupna samo postavka za odabir željenog prikaza kataloga filmova prema kategoriji. Aplikacija pamti postavljenu postavku prilikom ponovnog pokretanja aplikacije. Spomenuti katalog pokreće se klikom na ime kategorije u početnom prikazu svih kategorija.    
 ![postavke](https://i.imgur.com/kfM7Aml.png)    
 Slika 10. Postavke aplikacije - odabir prikaza     
@@ -465,3 +659,56 @@ Slika 11. _Listview_ prikaz kataloga
 Gridview je malo drugačiji od Listview-a i prikazuje samo sliku i naziv filma.    
 ![gridview](https://i.imgur.com/iG65mmR.png)     
 Slika 12. _Gridview_ prikaz kataloga
+
+U nastavku je ponovo prikazan način na koji se određuje koji fragment otvara `CategoryDetailsInterface`.
+```
+//Getting users preference for catalog view and setting catalog view accordingly
+    @Override
+    public void categoryClicked(String name, ArrayList<Movie> movies) {
+        PreferenceManager.setDefaultValues(this, R.xml.settings, false);
+        SharedPreferences sharedPref =
+                PreferenceManager.getDefaultSharedPreferences(this);
+        switchPref = sharedPref.getBoolean
+                (Settings.KEY_PREF_EXAMPLE_SWITCH, false);
+        CategoryDetailsInterface frag;
+        if (switchPref) {
+            frag = GridViewFragment.newInstance(name, movies);
+        } else {
+            frag = ListViewFragment.newInstance(name, movies);
+        }
+
+        getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container,
+                (Fragment) frag).addToBackStack("gridLayout").commit();
+    }
+```
+
+Način prikazivanja filmova je sličan onom koji se koristi za prikaz kategorija i filmova na početnom ekranu. Nakon što sučelje iz modula prikaže odgovarajuć fragment, on se puni podacima iz svog adaptera: _listview_ pomoću `CatMovieItemVH_LV` (_ViewHolder_ za _recyclerview_ kojim se prikazuje lista filmova) i `LinearAdapter`-a i _gridview_ uz pomoć `GridAdapter`-a. Također je u svakom fragmentu omogućeno (postoji _listener_) da se klikom na sliku filma otvori prikaz detalja filma. U nastavku su prikazane metode `GridViewFragment`-a i `GridAdapter`-a (za _listview_ su metode gotovo iste ko i za raniji prikaz).
+
+```
+public class GridViewFragment extends Fragment implements CategoryDetailsInterface {
+//Creating bundle for new instance
+newInstance
+
+//Getting arguments from bundle
+onCreate
+
+//Inflating grid_layout xml and setting grid adapter
+onCreateView
+
+//Extracting movie image URL's from list of movies
+FillWithUrls
+
+//Setting listener on MovieDetailsInterface
+onAttach
+}
+```
+
+```
+public class GridAdapter extends BaseAdapter {
+//getting number of elements
+getCount
+
+//Inflating layout, inflating one item in grid view and binding data to it
+getView
+}
+```
