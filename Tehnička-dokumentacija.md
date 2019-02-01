@@ -298,21 +298,80 @@ App modul implementira korisničko sučelje i služi za prikaz podataka koje dob
 Za potrebe naše aplikacije koristili smo ExoPlayer biblioteku koja omogućava izradu i modificiranje naprednije verzije MediaPlayera u odnosu na implementaciju u samom Androidu. Biblioteka je ostvarena kao dodatni modul player, koji sadrži PlayerActivity aktivnost koja upravlja pokretanjem sadržaja dostupnog putem URL poveznice. Kako bi se omogućilo dohvaćanje medijskog sadržaja potrebno je omogućiti ClearType tekst u modulu aplikacije kako bi se ispravno izvršio parse poveznice. Najbitnija metoda aktivnosti je initializePlayer() koja putem ExoPlayerFactory buildera instancira novi player i dodjeljuje mu sadržaj koji će emitirati (mogu biti razne vrste audio i video tipova datoteka). Kako bi MediaPlayer bio kompatibilan sa starijim verzijama androida za pokretanje i zaustavljanje se koriste metode onResume() i onPause(), dok to kod novijih verzija Androida obavljaju metode onStart() i onStop(). Dodatno prilagođavanje izgleda MediaPlayera moguće je putem activity_player.xml layout datoteke. U našoj aplikaciji player se pokreće putem novog intenta u app modulu, a poveznicu na sadržaj je moguće dodatno proslijediti putem bundle-a u intentu (za demonstraciju se koristi hard coded video url zbog nemogućnosti lakog pronalaska velikog broja dostupnih video datoteka).
 
 # <a name="__RefHeading___Toc378_463963125"></a>Opis specifičnosti modula Category
-Modul _Category_ služi za modularno prikazivanje kataloga prema kategoriji filma (prema trenutnoj bazi žanr filma čini kategoriju). Implementiran je putem praznog sučelja koje služi za pokretanje jednog od dvaju fragmenata - modularnost je zamišljena kao polimorfizam. Kod implementacije iz _MainActivity_-ja prikazan je u nastavku.     
+Modul Category sadrži CategoryDetailsInterface preko kojeg se modularnost implementira u ostatak programa.
 ```
-switchPref = sharedPref.getBoolean
-       (Settings.KEY_PREF_EXAMPLE_SWITCH, false);
-CategoryDetailsInterface frag;
-if (switchPref) {
-     frag = GridViewFragment.newInstance(name, movies);
-} else {
-     frag = ListViewFragment.newInstance(name, movies);
+public interface CategoryDetailsInterface {
+    /*
+    This interface helps us with modularity of
+    switching between list and grid view for category catalog.
+     */
+    String getName();
+    Fragment getFragment();
+    CategoryDetailsInterface newInstance(String categoryName, ArrayList<Movie> movies);
 }
-getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container,
-     (Fragment) frag).addToBackStack("gridLayout").commit();
-```            
-_switchPref_ čita informaciju je li korisnik odabrao _Gridview(true)_ ili _Listview(false)_. Zatim deklarira novo sučelje tipa CategoryDetailsInterface i ovisno o postavkama instancira pomoću sučelja odgovarajući fragment, koji se zatim pokreće. 
-Modul čini samo navedeno sučelje jer se pokretanjem određenih fragmenata podaci u njima prikazuju na isti način kao i u ostatku aplikacije te se pruža mogućnost klika na film koji otvara prikaz detalja filma (gdje se film može pokrenuti), što čini dio same aplikacije te samim time svi dijelovi osim sučelja nisu neovisni od ostatka aplikacije.
+```
+Metode ovog sučelja implementiraju fragmenti `GridViewFragment` i `ListViewFragment`. Veliku ulogu u modularnosti ima `SettingsFragment` pošto se određeni tip fragmenta otvara ovisno o odabranoj postavki prikaza. Postavke se biraju putem kreiranih _radio buttona_, koji se instanciraju ovisno o količini modula za prikaz - preko liste objekata koji implementiraju sučelje za prikaz tih modularnih fragmenata dostupne u metodi `FragmentManagement`. U metodi `onResume` koristi `radioGroup.setOnCheckedChangeListener `koji u `SharedPreferences ` korištenjem _context_-a sprema informaciju koji fragment je potrebno prikazati. Zatim se u metodi `getDisplayMode` vraća taj fragment, koji se zatim putem sučelja `CategoryDetailsInterface` prikazuje u `MainActivity`.
+
+```
+public class SettingsFragment extends Fragment{
+(...)
+    public void onResume() {
+        super.onResume();
+        radioGroup = getActivity().findViewById(R.id.radio_gaga);
+        CreateRadioButtons();
+
+        radioGroup.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(RadioGroup group, int checkedId) {
+                View selectedButton = group.findViewById(checkedId);
+                int radioId = radioGroup.indexOfChild(selectedButton);
+                RadioButton btn = (RadioButton) group.getChildAt(radioId);
+                String selection = (String) btn.getText();
+                SharedPreferences.Editor editor = PreferenceManager.getDefaultSharedPreferences(getContext()).edit();
+                editor.putString(SP_DISPLAY_MODE, selection);
+                editor.apply();
+            }
+        });
+    }
+    private void FragmentManagment() {
+        fragmentList = new ArrayList<CategoryDetailsInterface>();
+        fragmentList.add(new GridViewFragment());
+        fragmentList.add(new ListViewFragment());
+    }
+
+    private void CreateRadioButtons() {
+        for (CategoryDetailsInterface frag : fragmentList) {
+            RadioButton rbn = new RadioButton(getContext());
+            rbn.setId(View.generateViewId());
+            rbn.setText(frag.getName());
+            radioGroup.addView(rbn);
+        }
+    }
+    public static CategoryDetailsInterface getDisplayMode(Context context){
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        String restoredText = prefs.getString(SP_DISPLAY_MODE, ListViewFragment.FRAG_NAME);
+        if (restoredText == null)
+            return null;
+        if(restoredText.equals(ListViewFragment.FRAG_NAME))
+            return new ListViewFragment();
+        else if (restoredText.equals(GridViewFragment.FRAG_NAME))
+            return new GridViewFragment();
+        return null;
+    }
+}
+```
+Dio koda iz `MainActivity`-a vezan uz modularnost:
+```
+public void categoryClicked(String name, ArrayList<Movie> movies) {
+CategoryDetailsInterface frag = SettingsFragment.getDisplayMode(this);
+        if(frag == null)
+            return;
+        frag = frag.newInstance(name, movies);
+        getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container,
+                (Fragment) frag).addToBackStack("gridLayout").commit();
+}
+```
+
 
 # <a name="__RefHeading___Toc378_463963125"></a>Opis specifičnosti Azure App Service i SQL Server
 Kako bismo uopće mogli koristiti našu  aplikaciju, potrebni su nam podaci. Kako se aplikacija vrti na mobilnom uređaju, potrebno je da isti budu odvojeni od glavne aplikacije kako ju ne bi usporavali. Za takav rad, potrebna nam je odvojena baza podataka te server za dohvaćanje i procesiranje istih. Servis za Cloud Computing firme "Microsoft" pod nazivom Azure nam je omogućio oba dvije funkcionalnosti. Podržana baza MSSQL je izuzetno intuitivna i vrlo laka za rad ukoliko ste upoznati sa vrlo dobro poznatom MySQL bazom. Za dohvaćanje tih podataka korištena je druga funkcionalnost, odnosno RESTful API. Pomoću GET I POST metoda, on služi kao posrednik između baze i same aplikacije. Naše trenutno iskustvo je relativno loše. Servis je vrlo spor i vrlo limitiran, no mi smo uzeli najjeftiniji plan plaćanja te je potrebno i tu činjenicu uzeti u obzir.
@@ -650,37 +709,13 @@ AzureListener
 ```
 
 ## Postavke aplikacije, _Listview_ i _Gridview_ prikaz kataloga sadržaja prema kategoriji filma
-Trenutno je u postavkama aplikacije dostupna samo postavka za odabir željenog prikaza kataloga filmova prema kategoriji. Aplikacija pamti postavljenu postavku prilikom ponovnog pokretanja aplikacije. Spomenuti katalog pokreće se klikom na ime kategorije u početnom prikazu svih kategorija.    
-![postavke](https://i.imgur.com/kfM7Aml.png)    
-Slika 10. Postavke aplikacije - odabir prikaza     
+Trenutno je u postavkama aplikacije dostupna samo postavka za odabir željenog prikaza kataloga filmova prema kategoriji. Aplikacija pamti postavljenu postavku prilikom ponovnog pokretanja aplikacije. Spomenuti katalog pokreće se klikom na ime kategorije u početnom prikazu svih kategorija.      
 Na slici ispod prikazan je _Listview_ katalog. Prikazuje sliku filma, naziv, ocjenu te godinu izdavanja.    
 ![listview](https://i.imgur.com/pQIdFPC.png)     
-Slika 11. _Listview_ prikaz kataloga    
+Slika 10. _Listview_ prikaz kataloga    
 Gridview je malo drugačiji od Listview-a i prikazuje samo sliku i naziv filma.    
 ![gridview](https://i.imgur.com/iG65mmR.png)     
-Slika 12. _Gridview_ prikaz kataloga
-
-U nastavku je ponovo prikazan način na koji se određuje koji fragment otvara `CategoryDetailsInterface`.
-```
-//Getting users preference for catalog view and setting catalog view accordingly
-    @Override
-    public void categoryClicked(String name, ArrayList<Movie> movies) {
-        PreferenceManager.setDefaultValues(this, R.xml.settings, false);
-        SharedPreferences sharedPref =
-                PreferenceManager.getDefaultSharedPreferences(this);
-        switchPref = sharedPref.getBoolean
-                (Settings.KEY_PREF_EXAMPLE_SWITCH, false);
-        CategoryDetailsInterface frag;
-        if (switchPref) {
-            frag = GridViewFragment.newInstance(name, movies);
-        } else {
-            frag = ListViewFragment.newInstance(name, movies);
-        }
-
-        getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container,
-                (Fragment) frag).addToBackStack("gridLayout").commit();
-    }
-```
+Slika 11. _Gridview_ prikaz kataloga
 
 Način prikazivanja filmova je sličan onom koji se koristi za prikaz kategorija i filmova na početnom ekranu. Nakon što sučelje iz modula prikaže odgovarajuć fragment, on se puni podacima iz svog adaptera: _listview_ pomoću `CatMovieItemVH_LV` (_ViewHolder_ za _recyclerview_ kojim se prikazuje lista filmova) i `LinearAdapter`-a i _gridview_ uz pomoć `GridAdapter`-a. Također je u svakom fragmentu omogućeno (postoji _listener_) da se klikom na sliku filma otvori prikaz detalja filma. U nastavku su prikazane metode `GridViewFragment`-a i `GridAdapter`-a (za _listview_ su metode gotovo iste ko i za raniji prikaz).
 
